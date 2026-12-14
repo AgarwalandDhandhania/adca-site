@@ -766,3 +766,30 @@
   .sector-detail__copy{grid-column:1}
   .sector-detail__cue{grid-column:2;grid-row:2}
 }
+
+/* ---- industry tiles: holding 3D artwork ------------------------------
+   These badges were drawn for flat line glyphs: a tinted chip with a gloss
+   streak across it. The artwork is full colour and carries its own light and
+   shadow, so the chip is quietened to a plain soft square and the picture is
+   held inside it. Without that the tall icons - the lightning bolt worst of
+   all - stood higher than the chip and ran down into their own labels. */
+.industry-grid--industries .industry-card__icon{
+  width:68px;
+  height:68px;
+  padding:8px;
+  border:0;
+  border-radius:18px;
+  background:#f6f8f7;
+  box-shadow:inset 0 0 0 1px rgba(20,52,31,.07);
+}
+.industry-grid--industries .industry-card__icon::after{content:none}
+/* Fixed pixels, not percentages: as a grid item the percentage height did not
+   resolve, so a tall icon kept its own aspect and stood 90px in a 68px chip. */
+.industry-grid--industries .industry-card__icon img{
+  display:block;
+  width:52px;
+  height:52px;
+  max-width:52px;
+  max-height:52px;
+  object-fit:contain;
+}
