@@ -166,8 +166,8 @@
 /* The industry tiles carry the firm's own coloured artwork, so their badge
    steps back: no tint, no border, and room for a wider picture than a glyph. */
 .industry-card--tile .industry-card__icon{
-  width:62px;
-  height:52px;
+  width:58px;
+  height:58px;
   border:none;
   border-radius:0;
   background:none;
