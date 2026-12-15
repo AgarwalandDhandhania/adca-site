@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found - Agarwal &amp; Dhandhania | Chartered Accountants</title>
+<meta name="robots" content="noindex, follow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Saira:wght@500;600;700&display=swap">
+<style>
+  :root{--green:#19653e;--deep:#00562a;--orange:#f6a12a}
+  *{box-sizing:border-box}
+  body{
+    margin:0;min-height:100vh;display:grid;place-items:center;padding:32px;
+    font:16px/1.7 Lato,system-ui,sans-serif;color:#39423d;background:#f7f9f7;
+  }
+  .wrap{max-width:620px;text-align:center}
+  .logo{height:54px;margin-bottom:28px}
+  h1{
+    margin:0 0 10px;font-family:Saira,Lato,sans-serif;font-weight:700;
+    font-size:clamp(26px,5vw,38px);line-height:1.15;color:var(--green);
+  }
+  h1 span{color:var(--orange)}
+  p{margin:0 0 26px;color:#5a645f}
+  .links{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+  .links a{
+    padding:11px 18px;border:1px solid #d8e2da;border-radius:999px;
+    background:#fff;color:var(--green);font-size:14px;font-weight:700;
+    text-decoration:none;transition:border-color .2s,color .2s;
+  }
+  .links a:hover{border-color:var(--orange);color:var(--deep)}
+  .links a.is-primary{background:var(--green);border-color:var(--green);color:#fff}
+  .links a.is-primary:hover{background:var(--deep);border-color:var(--deep);color:#fff}
+</style>
+</head>
+<body>
+  <main class="wrap">
+    <img class="logo" id="logo" src="assets/img/logo.png" alt="Agarwal &amp; Dhandhania, Chartered Accountants">
+    <h1>That page has <span>moved or retired.</span></h1>
+    <p>The address you followed is no longer part of this site. Everything below is where it went.</p>
+    <nav class="links" id="links" aria-label="Main pages"></nav>
+  </main>
+<script>
+/* This page answers for any address, at any depth, so the links are built
+   from the site root rather than written relative to wherever the visitor
+   landed. On the project URL the site sits under /adca-site/; on the firm's
+   own domain it sits at the root. */
+(function () {
+  var m = location.pathname.match(/^\/[^/]+\//);
+  var base = (m && m[0] === '/adca-site/') ? '/adca-site/' : '/';
+  document.getElementById('logo').src = base + 'assets/img/logo.png';
+  var pages = [
+    ['Home', 'index.html', true],
+    ['About Us', 'about.html'],
+    ['Practice Areas', 'services.html'],
+    ['Our Network', 'network.html'],
+    ['Publication', 'publication.html'],
+    ['Careers', 'careers.html'],
+    ['Contact Us', 'contact.html']
+  ];
+  document.getElementById('links').innerHTML = pages.map(function (p) {
+    return '<a class="' + (p[2] ? 'is-primary' : '') + '" href="' +
+      base + p[1] + '">' + p[0] + '</a>';
+  }).join('');
+}());
+</script>
+</body>
+</html>
