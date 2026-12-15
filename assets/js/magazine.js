@@ -49,6 +49,8 @@ function initNewsletterReader() {
     var total = current.pages;
     if (index <= 0) return 'Cover';
     if (index >= total - 1) return 'Page ' + total + ' of ' + total;
+    /* Narrow screens show one page at a time, so there is no spread to name. */
+    if (current.single) return 'Page ' + (index + 1) + ' of ' + total;
     /* The flip index is the left-hand page of the spread. */
     var left = index + 1;
     var right = Math.min(left + 1, total);
@@ -71,11 +73,14 @@ function initNewsletterReader() {
 
   function build() {
     var d = dims();
-    var pages = [];
+    current.single = d.single;
+    var markup = '';
     for (var i = 1; i <= current.pages; i += 1) {
-      pages.push('assets/newsletter/pages/' + current.slug + '/page-' +
-        (i < 10 ? '0' + i : i) + '.webp');
+      markup += '<div class="reader__page"><img src="assets/newsletter/pages/' +
+        current.slug + '/page-' + (i < 10 ? '0' + i : i) +
+        '.webp" alt="Page ' + i + '" draggable="false"></div>';
     }
+    bookEl.innerHTML = markup;
 
     flip = new window.St.PageFlip(bookEl, {
       width: d.w,
@@ -102,7 +107,11 @@ function initNewsletterReader() {
         frame(flip.getCurrentPageIndex(), d.single);
       }
     });
-    flip.loadFromImages(pages);
+    /* Pages are real <img> elements, not drawings on a canvas. The canvas mode
+     * sizes its buffer in CSS pixels and ignores the screen's pixel ratio, so
+     * on any scaled display - and most are - a 2482px page was being drawn at
+     * 459px and stretched back up. That was the blur. */
+    flip.loadFromHTML(bookEl.querySelectorAll('.reader__page'));
     countEl.textContent = label(0);
     frame(0, d.single);
   }

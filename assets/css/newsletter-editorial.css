@@ -562,3 +562,14 @@ body.reader-open{overflow:hidden}
   .reader__pdf{display:none}
   .reader__hint{display:none}
 }
+/* Pages as images rather than canvas drawings - see the note in magazine.js.
+   The page box is the same shape as the artwork, so filling it cannot distort. */
+.reader__page{background:#fff;overflow:hidden}
+.reader__page img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:fill;
+  user-select:none;
+  -webkit-user-drag:none;
+}
