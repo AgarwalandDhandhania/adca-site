@@ -222,7 +222,8 @@
 }
 .about-facts__grid{
   display:grid;
-  grid-template-columns:repeat(4,minmax(0,1fr));
+  /* Three cards since the partners one was removed. */
+  grid-template-columns:repeat(3,minmax(0,1fr));
   border:1px solid #e1e9e1;
   border-radius:16px;
   background:#fff;
@@ -853,4 +854,9 @@
 }
 @media (prefers-reduced-motion:reduce){
   .journey__bar i{transition:none;transform:scaleX(1)}
+}
+/* With three cards rather than four, the two-column layout left the last one
+   alone in a half-width cell. Let it take the row. */
+@media(max-width:900px){
+  .about-fact:nth-child(3){grid-column:1 / -1;border-right:0}
 }

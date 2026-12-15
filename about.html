@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="assets/css/polish.css">
 <link rel="stylesheet" href="assets/css/header-fix.css?v=2">
 
-<link rel="stylesheet" href="assets/css/about.css?v=11">
+<link rel="stylesheet" href="assets/css/about.css?v=12">
 </head>
 <body data-page="about">
 
@@ -75,13 +75,8 @@
     <div class="about-shell about-facts__grid">
       <div class="about-fact">
         <span class="about-fact__label">Established</span>
-        <strong data-animate-number="1960">1960</strong>
+        <strong data-animate-number="1960" data-number-plain>1960</strong>
         <small>Founding year</small>
-      </div>
-      <div class="about-fact">
-        <span class="about-fact__label">Leadership</span>
-        <strong data-animate-number="7">7</strong>
-        <small>Partners handling operations PAN India</small>
       </div>
       <div class="about-fact">
         <span class="about-fact__label">People</span>
@@ -327,8 +322,13 @@
   document.querySelectorAll('[data-animate-number]').forEach(function(el){
     var target = Number(el.getAttribute('data-animate-number'));
     var suffix = el.getAttribute('data-number-suffix') || '';
-    if (reduced || !('IntersectionObserver' in window)) {
-      el.textContent = target.toLocaleString() + suffix;
+    /* A year is written 1960, not 1,960. */
+    var plain = el.hasAttribute('data-number-plain');
+    function fmt(v){ return plain ? String(v) : v.toLocaleString(); }
+    /* A year is a date, not a tally: counting up to it from zero reads as a
+       number climbing through 684 and 1077 on the way to 1960. */
+    if (plain || reduced || !('IntersectionObserver' in window)) {
+      el.textContent = fmt(target) + suffix;
       return;
     }
     var seen = false;
@@ -340,7 +340,7 @@
         if (startTime === null) startTime = now;
         var progress = Math.min(1, (now - startTime) / duration);
         var eased = 1 - Math.pow(1 - progress, 3);
-        el.textContent = Math.round(start + (target - start) * eased).toLocaleString() + suffix;
+        el.textContent = fmt(Math.round(start + (target - start) * eased)) + suffix;
         if (progress < 1) window.requestAnimationFrame(tick);
       }
       window.requestAnimationFrame(tick);
