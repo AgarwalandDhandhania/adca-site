@@ -62,6 +62,20 @@ window.ADCA = {
     { n: 8,    suffix: '', label: 'Office Locations' }
   ],
 
+  /* ---- journey --------------------------------------------------------
+     Offices and people at each step, as recorded by the firm. The section
+     is built from this list, so a new milestone is one line here. The last
+     row is the firm as it stands and should agree with the counters above. */
+  journey: [
+    { year: 1960, offices: 1, staff: 3,   note: 'The firm begins in Western India, in audit and income-tax advisory work.' },
+    { year: 1985, offices: 2, staff: 15 },
+    { year: 2002, offices: 4, staff: 50 },
+    { year: 2009, offices: 5, staff: 110 },
+    { year: 2016, offices: 5, staff: 150 },
+    { year: 2022, offices: 7, staff: 320 },
+    { year: 2026, offices: 8, staff: 520, note: 'Seven partners and a PAN India practice across audit, tax, advisory and risk.' }
+  ],
+
   /* ---- about (home + about page) ------------------------------------- */
   about: {
     heading: ['ABOUT', 'AGARWAL & DHANDHANIA'],

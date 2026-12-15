@@ -793,3 +793,64 @@
   max-height:52px;
   object-fit:contain;
 }
+/* ---- journey steps ---------------------------------------------------
+   The timeline now carries the firm's own record - offices and people at
+   each milestone - rather than three paragraphs of prose, so each step is
+   built around its two figures. */
+.journey__figs{display:flex;gap:26px;align-items:flex-end;margin:0 0 10px}
+.journey__fig{display:flex;align-items:baseline;gap:7px}
+.journey__fig b{
+  font-family:var(--font-head,inherit);
+  font-size:30px;
+  font-weight:700;
+  line-height:1;
+  color:var(--green,#19653e);
+  font-variant-numeric:tabular-nums;
+}
+.journey__fig i{
+  font-style:normal;
+  font-size:12.5px;
+  letter-spacing:.04em;
+  text-transform:uppercase;
+  color:#6b7370;
+}
+.journey__step.is-current .journey__fig b{color:#00562a}
+
+/* Headcount against the firm's largest, so the shape of the growth is
+   visible without reading every number. */
+.journey__bar{
+  display:block;
+  height:5px;
+  border-radius:999px;
+  background:#e8ece9;
+  overflow:hidden;
+}
+.journey__bar i{
+  display:block;
+  height:100%;
+  width:0;
+  border-radius:inherit;
+  background:linear-gradient(90deg,var(--green,#19653e),var(--orange,#f6a12a));
+  transition:transform .9s cubic-bezier(.22,.61,.36,1);
+  transform:scaleX(0);
+  transform-origin:left;
+}
+.journey__step.is-seen .journey__bar i{transform:scaleX(1)}
+
+.journey__delta{
+  margin:10px 0 0;
+  font-size:12.5px;
+  font-weight:700;
+  letter-spacing:.03em;
+  color:var(--orange,#f6a12a);
+}
+.journey__note{margin:8px 0 0;font-size:14px;line-height:1.6;color:#55605b}
+
+@media (max-width:560px){
+  .journey__figs{gap:18px}
+  .journey__fig b{font-size:25px}
+  .journey__fig i{font-size:11.5px}
+}
+@media (prefers-reduced-motion:reduce){
+  .journey__bar i{transition:none;transform:scaleX(1)}
+}

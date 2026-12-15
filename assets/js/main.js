@@ -386,6 +386,117 @@
     }
   }
 
+  /* ---- journey --------------------------------------------------------
+     Built from D.journey, so the section is a list of facts rather than
+     three hand-written paragraphs. Each step carries its offices and its
+     people, a bar showing the headcount against the firm's largest, and the
+     change since the step before it - all worked out from the numbers, never
+     written in by hand. */
+  function renderJourney() {
+    var list = document.getElementById('journey-timeline');
+    if (!list || !D.journey || !D.journey.length) return;
+
+    var rows = D.journey;
+    var peak = rows.reduce(function (m, r) { return Math.max(m, r.staff); }, 1);
+
+    list.innerHTML = rows.map(function (r, i) {
+      var prev = i ? rows[i - 1] : null;
+      var deltas = [];
+      if (prev) {
+        if (r.offices > prev.offices) {
+          deltas.push('+' + (r.offices - prev.offices) + ' office' +
+            (r.offices - prev.offices > 1 ? 's' : ''));
+        }
+        if (r.staff > prev.staff) deltas.push('+' + (r.staff - prev.staff) + ' people');
+      }
+      var since = deltas.length
+        ? '<p class="journey__delta">' + deltas.join(' · ') + ' since ' + prev.year + '</p>'
+        : '';
+      var note = r.note ? '<p class="journey__note">' + r.note + '</p>' : '';
+
+      return '<li class="about-timeline__step journey__step about-reveal" data-journey-step>' +
+        '<span class="about-timeline__marker">' + (i + 1 < 10 ? '0' : '') + (i + 1) + '</span>' +
+        '<div class="about-timeline__date">' + r.year + '</div>' +
+        '<div class="about-timeline__content">' +
+          '<div class="journey__figs">' +
+            '<span class="journey__fig"><b data-journey-num="' + r.offices + '">0</b>' +
+              '<i>' + (r.offices === 1 ? 'office' : 'offices') + '</i></span>' +
+            '<span class="journey__fig"><b data-journey-num="' + r.staff + '">0</b>' +
+              '<i>' + (r.staff === 1 ? 'person' : 'people') + '</i></span>' +
+          '</div>' +
+          '<span class="journey__bar"><i style="width:' +
+            Math.max(3, Math.round(r.staff / peak * 100)) + '%"></i></span>' +
+          since + note +
+        '</div>' +
+      '</li>';
+    }).join('');
+
+    wireJourney(list);
+  }
+
+  function wireJourney(list) {
+    var steps = list.querySelectorAll('[data-journey-step]');
+    var reduced = window.matchMedia &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    /* Without motion, or without an observer, show the real figures at once
+     * rather than leaving zeroes on screen. */
+    function settle(step) {
+      step.querySelectorAll('[data-journey-num]').forEach(function (b) {
+        b.textContent = b.getAttribute('data-journey-num');
+      });
+    }
+
+    /* The page's own reveal observer collects .about-reveal while the document
+     * is parsed, and these steps are built later, so it never sees them. They
+     * would sit at opacity 0 for good. This observer reveals them instead. */
+    if (reduced || !('IntersectionObserver' in window)) {
+      steps.forEach(function (s) {
+        settle(s);
+        s.classList.add('is-seen', 'is-visible');
+      });
+      if (steps.length) steps[steps.length - 1].classList.add('is-current');
+      return;
+    }
+
+    function countUp(step) {
+      step.querySelectorAll('[data-journey-num]').forEach(function (b) {
+        var target = parseInt(b.getAttribute('data-journey-num'), 10);
+        var start = 0;
+        var t0 = 0;
+        var ms = 900;
+        function tick(now) {
+          if (!t0) t0 = now;
+          var p = Math.min(1, (now - t0) / ms);
+          /* ease-out, so it slows into the real number */
+          b.textContent = Math.round(start + (target - start) * (1 - Math.pow(1 - p, 3)));
+          if (p < 1) window.requestAnimationFrame(tick);
+        }
+        window.requestAnimationFrame(tick);
+      });
+    }
+
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        /* Reveal on the merest sight of a step, so a step too tall for the
+         * screen can never be left invisible; save the highlight for the one
+         * the reader is actually on. */
+        entry.target.classList.add('is-visible');
+        if (!entry.target.classList.contains('is-seen')) {
+          entry.target.classList.add('is-seen');
+          countUp(entry.target);
+        }
+        if (entry.intersectionRatio >= 0.5) {
+          steps.forEach(function (s) { s.classList.remove('is-current'); });
+          entry.target.classList.add('is-current');
+        }
+      });
+    }, { threshold: [0.01, 0.5], rootMargin: '0px 0px -10% 0px' });
+
+    steps.forEach(function (s) { io.observe(s); });
+  }
+
   function renderDesignations() {
     var box = $('#designations');
     if (!box) return;
@@ -753,6 +864,7 @@
     renderServiceTiles();
     renderServiceDetail();
     renderWhy();
+    renderJourney();
     renderDesignations();
     renderBranches();
     renderBudgets();

@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="assets/css/polish.css">
 <link rel="stylesheet" href="assets/css/header-fix.css?v=2">
 
-<link rel="stylesheet" href="assets/css/about.css?v=10">
+<link rel="stylesheet" href="assets/css/about.css?v=11">
 </head>
 <body data-page="about">
 
@@ -39,7 +39,7 @@
     <button class="burger" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
   </div>
 
-  <!-- navigation is rendered from assets/js/data.js?v=30 -->
+  <!-- navigation is rendered from assets/js/data.js?v=31 -->
   <div class="nav-bar">
     <div class="container"><ul class="main-nav"></ul></div>
   </div>
@@ -105,32 +105,7 @@
       </div>
 
       <div class="about-journey">
-        <ol class="about-timeline" aria-label="Agarwal and Dhandhania journey">
-          <li class="about-timeline__step about-reveal is-current" data-journey-step>
-            <span class="about-timeline__marker">01</span>
-            <div class="about-timeline__date">1960</div>
-            <div class="about-timeline__content">
-              <h3>Audit and tax foundation</h3>
-              <p>The firm began in Western India with high-quality audit and income-tax advisory work.</p>
-            </div>
-          </li>
-          <li class="about-timeline__step about-reveal" data-journey-step>
-            <span class="about-timeline__marker">02</span>
-            <div class="about-timeline__date">Over time</div>
-            <div class="about-timeline__content">
-              <h3>A broader advisory practice</h3>
-              <p>Management consultancy, corporate advisory, attestation, accounting and taxation advice expanded the firm’s perspective.</p>
-            </div>
-          </li>
-          <li class="about-timeline__step about-reveal" data-journey-step>
-            <span class="about-timeline__marker">03</span>
-            <div class="about-timeline__date">Today</div>
-            <div class="about-timeline__content">
-              <h3>One connected team</h3>
-              <p>Seven partners handle operations PAN India, supported by professionals and support staff across disciplines.</p>
-            </div>
-          </li>
-        </ol>
+        <ol class="about-timeline" id="journey-timeline" aria-label="Agarwal and Dhandhania journey"></ol>
 
         <aside class="about-principles about-principles--card about-reveal" aria-label="What guides our work">
           <div class="about-principles__top">
@@ -324,8 +299,8 @@
 
 <button class="to-top" aria-label="Back to top"><svg viewBox="0 0 24 24"><path d="M12 5 4 13h5v6h6v-6h5z"/></svg></button>
 
-<script src="assets/js/data.js?v=30"></script>
-<script src="assets/js/main.js?v=36"></script>
+<script src="assets/js/data.js?v=31"></script>
+<script src="assets/js/main.js?v=38"></script>
 
 <script>
 (function(){
@@ -373,19 +348,6 @@
     }, {threshold:.7});
     io.observe(el);
   });
-
-  var steps = document.querySelectorAll('[data-journey-step]');
-  if ('IntersectionObserver' in window && !reduced) {
-    var stepObserver = new IntersectionObserver(function(entries){
-      entries.forEach(function(entry){
-        if (entry.isIntersecting) {
-          steps.forEach(function(step){ step.classList.remove('is-current'); });
-          entry.target.classList.add('is-current');
-        }
-      });
-    }, {threshold:.55});
-    steps.forEach(function(step){ stepObserver.observe(step); });
-  }
 })();
 </script>
 
