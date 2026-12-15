@@ -1,195 +1,203 @@
-/* Inline, mouse-driven page curl for The Bottom Line newsletter. */
-(function () {
+/* The Bottom Line - one full-screen reader for every issue.
+ *
+ * There used to be a featured issue with its own inline book, which meant the
+ * page could only ever show one edition and the archive below it was a list of
+ * downloads. Now any card in the archive opens this reader, and the reader is
+ * told which issue to load through data attributes on the card. Adding an
+ * edition is a card plus its page images - no code change.
+ */
+function initNewsletterReader() {
   'use strict';
 
-  var host = document.getElementById('magazine-flipbook');
-  var stage = document.querySelector('.magazine-reader-stage--inline');
-  var coverIntro = document.getElementById('magazine-cover-intro');
-  var coverButtons = document.querySelectorAll('[data-open-magazine]');
-  var coverButton = coverButtons[0];
-  var lastOpenTrigger = coverButton;
-  var bookScene = document.getElementById('magazine-book-scene');
-  var pageCount = 18;
-  var currentIndex = 0;
-  var isReady = false;
-  var isOpen = false;
-  var isOpening = false;
-  var isClosing = false;
-  var pendingOpen = false;
-  var isBackCover = false;
-  var isBackCoverClosing = false;
-  var backCover = document.getElementById('magazine-back-cover');
-  var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var reader = document.getElementById('reader');
+  var bookEl = document.getElementById('reader-book');
+  var stage = document.getElementById('reader-stage');
+  var titleEl = document.getElementById('reader-title');
+  var countEl = document.getElementById('reader-count');
+  var pdfEl = document.getElementById('reader-pdf');
+  if (!reader || !bookEl || typeof window.St === 'undefined') return;
 
-  if (!host || !stage || !coverIntro || !coverButton || !coverButtons.length || !bookScene || !backCover || !window.St || !window.St.PageFlip) return;
+  var flip = null;
+  var opener = null;
+  var current = null;
+  var resizeTimer = 0;
 
-  function updateSpread(index) {
-    if (typeof index === 'number') currentIndex = index;
-    var firstPage = Math.min(currentIndex + 1, pageCount);
-    host.setAttribute('aria-label', 'The Bottom Line, page ' + firstPage + ' of ' + pageCount);
-  }
+  /* A page is A4, so its width is fixed by its height. Fit the spread to
+   * whichever of the two runs out first - on a phone that is the width, on a
+   * desktop the height. Below 820px the book shows one page at a time, which
+   * is what usePortrait gives us. */
+  var RATIO = 2482 / 3511;
 
-  function showBackCover() {
-    if (isBackCover) return;
-    isBackCover = true;
-    backCover.hidden = false;
-    backCover.setAttribute('aria-hidden', 'false');
-    backCover.setAttribute('tabindex', '0');
-    bookScene.setAttribute('aria-hidden', 'true');
-    host.setAttribute('tabindex', '-1');
-    stage.classList.add('is-back-cover');
-  }
-
-  function hideBackCover() {
-    if (!isBackCover) return;
-    isBackCover = false;
-    isBackCoverClosing = false;
-    stage.classList.remove('is-back-cover', 'is-back-cover-closing');
-    backCover.hidden = true;
-    backCover.setAttribute('aria-hidden', 'true');
-    backCover.setAttribute('tabindex', '-1');
-    if (isOpen) {
-      bookScene.setAttribute('aria-hidden', 'false');
-      host.setAttribute('tabindex', '0');
-      host.focus({ preventScroll: true });
+  function dims() {
+    var vw = window.innerWidth;
+    var vh = window.innerHeight;
+    var single = vw < 820;
+    var chrome = single ? 132 : 118;
+    var h = vh - chrome;
+    var maxW = vw - (single ? 24 : 72);
+    var w = h * RATIO;
+    var spread = single ? w : w * 2;
+    if (spread > maxW) {
+      w = single ? maxW : maxW / 2;
+      h = w / RATIO;
     }
+    return { w: Math.floor(w), h: Math.floor(h), single: single };
   }
 
-  var pageFlip = new window.St.PageFlip(host, {
-    width: 550,
-    height: 778,
-    size: 'stretch',
-    minWidth: 260,
-    maxWidth: 1300,
-    minHeight: 360,
-    maxHeight: 920,
-    autoSize: true,
-    usePortrait: window.matchMedia('(max-width: 900px)').matches,
-    showCover: true,
-    drawShadow: true,
-    maxShadowOpacity: 0.2,
-    flippingTime: reducedMotion ? 1 : 850,
-    mobileScrollSupport: false,
-    swipeDistance: 18,
-    useMouseEvents: true,
-    disableFlipByClick: false
-  });
-
-  pageFlip.on('init', function () {
-    isReady = true;
-    pageFlip.turnToPage(0);
-    updateSpread(pageFlip.getCurrentPageIndex());
-    if (pendingOpen) openMagazine();
-  });
-  pageFlip.on('flip', function (event) {
-    var index = event && typeof event.data === 'number'
-      ? event.data
-      : pageFlip.getCurrentPageIndex();
-    updateSpread(index);
-  });
-  pageFlip.on('changeState', function (event) {
-    if (!event || event.data !== 'read') return;
-    if (currentIndex === pageCount - 1 && isOpen) showBackCover();
-    else if (isBackCoverClosing && currentIndex < pageCount - 1) hideBackCover();
-  });
-  pageFlip.on('changeOrientation', function () {
-    window.requestAnimationFrame(function () { updateSpread(pageFlip.getCurrentPageIndex()); });
-  });
-
-  var pages = [];
-  for (var index = 1; index <= pageCount; index += 1) {
-    pages.push('assets/newsletter/pages/page-' + String(index).padStart(2, '0') + '.webp?v=hires3');
+  function label(index) {
+    if (!current) return '';
+    var total = current.pages;
+    if (index <= 0) return 'Cover';
+    if (index >= total - 1) return 'Page ' + total + ' of ' + total;
+    /* The flip index is the left-hand page of the spread. */
+    var left = index + 1;
+    var right = Math.min(left + 1, total);
+    return left === right
+      ? 'Page ' + left + ' of ' + total
+      : 'Pages ' + left + '–' + right + ' of ' + total;
   }
-  pageFlip.loadFromImages(pages);
 
-  function openMagazine() {
-    if (isOpen || isOpening || isClosing) return;
-    if (!isReady) {
-      pendingOpen = true;
+  /* A closed book is one leaf wide, but the library always draws the full
+   * spread, so the cover arrives in the right half with an empty leaf beside
+   * it. Slide the whole book over while it is shut - the same at the end, for
+   * the back cover - so it sits centred, and let the slide share the flip's
+   * timing so the book appears to open rather than jump. */
+  function frame(index, single) {
+    var closed = !single && index <= 0;
+    var ended = !single && current && index >= current.pages - 1;
+    reader.classList.toggle('is-cover', closed);
+    reader.classList.toggle('is-back', ended);
+  }
+
+  function build() {
+    var d = dims();
+    var pages = [];
+    for (var i = 1; i <= current.pages; i += 1) {
+      pages.push('assets/newsletter/pages/' + current.slug + '/page-' +
+        (i < 10 ? '0' + i : i) + '.webp');
+    }
+
+    flip = new window.St.PageFlip(bookEl, {
+      width: d.w,
+      height: d.h,
+      size: 'fixed',
+      showCover: true,
+      usePortrait: d.single,
+      mobileScrollSupport: false,
+      maxShadowOpacity: 0.5,
+      flippingTime: 700,
+      drawShadow: true
+    });
+
+    flip.on('flip', function (e) {
+      countEl.textContent = label(e.data);
+      frame(e.data, d.single);
+    });
+    /* While a page is actually turning the book must be whole, or the clip
+     * that tidies the shut book would cut the turning leaf in half. */
+    flip.on('changeState', function (e) {
+      if (e.data !== 'read') {
+        reader.classList.remove('is-cover', 'is-back');
+      } else if (flip) {
+        frame(flip.getCurrentPageIndex(), d.single);
+      }
+    });
+    flip.loadFromImages(pages);
+    countEl.textContent = label(0);
+    frame(0, d.single);
+  }
+
+  function destroy() {
+    if (flip) { try { flip.destroy(); } catch (e) { /* already gone */ } }
+    flip = null;
+    bookEl.innerHTML = '';
+  }
+
+  function open(card) {
+    current = {
+      slug: card.getAttribute('data-issue'),
+      pages: parseInt(card.getAttribute('data-pages'), 10) || 0,
+      title: card.getAttribute('data-issue-title') || 'The Bottom Line',
+      pdf: card.getAttribute('data-issue-pdf') || ''
+    };
+    if (!current.pages) return;
+
+    opener = card;
+    titleEl.textContent = current.title;
+    if (current.pdf) {
+      pdfEl.href = current.pdf;
+      pdfEl.hidden = false;
+    } else {
+      pdfEl.hidden = true;
+    }
+
+    reader.hidden = false;
+    document.body.classList.add('reader-open');
+    /* Build after the overlay is laid out, or the measurements are of a
+     * hidden element and every page comes out zero-sized. */
+    window.requestAnimationFrame(function () {
+      destroy();
+      build();
+      reader.classList.add('is-open');
+      reader.focus();
+    });
+  }
+
+  function close() {
+    reader.classList.remove('is-open');
+    document.body.classList.remove('reader-open');
+    window.setTimeout(function () {
+      reader.hidden = true;
+      destroy();
+      if (opener && opener.focus) opener.focus();
+      opener = null;
+      current = null;
+    }, 220);
+  }
+
+  document.addEventListener('click', function (e) {
+    var card = e.target.closest ? e.target.closest('[data-issue]') : null;
+    if (card) { e.preventDefault(); open(card); return; }
+    if (e.target.closest && e.target.closest('[data-reader-close]')) { close(); return; }
+    if (e.target.closest && e.target.closest('[data-reader-prev]')) {
+      if (flip) flip.flipPrev();
       return;
     }
-    pendingOpen = false;
-    isOpening = true;
-    stage.classList.add('is-opening');
-    window.setTimeout(function () {
-      coverIntro.hidden = true;
-      stage.classList.remove('is-opening');
-      stage.classList.add('is-open');
-      bookScene.setAttribute('aria-hidden', 'false');
-      host.setAttribute('tabindex', '0');
-      isOpen = true;
-      isOpening = false;
-      updateSpread(pageFlip.getCurrentPageIndex());
-      host.focus({ preventScroll: true });
-    }, reducedMotion ? 20 : 520);
-  }
-
-  function closeMagazine() {
-    if (!isOpen || isClosing) return;
-    isClosing = true;
-    coverIntro.hidden = false;
-    stage.classList.add('is-closing');
-    window.setTimeout(function () {
-      stage.classList.remove('is-open', 'is-closing');
-      bookScene.setAttribute('aria-hidden', 'true');
-      host.setAttribute('tabindex', '-1');
-      isOpen = false;
-      isClosing = false;
-      (lastOpenTrigger || coverButton).focus({ preventScroll: true });
-    }, reducedMotion ? 20 : 520);
-  }
-
-  function closeBackCover() {
-    if (!isOpen || !isBackCover || isBackCoverClosing) return;
-    isBackCoverClosing = true;
-    stage.classList.add('is-back-cover-closing');
-    pageFlip.flipPrev('bottom');
-  }
-
-  function turnPage(direction) {
-    if (!isReady || !isOpen || isClosing || isBackCoverClosing) return;
-    if (direction === 'next') pageFlip.flipNext('bottom');
-    else if (currentIndex <= 1) closeMagazine();
-    else pageFlip.flipPrev('bottom');
-  }
-
-  function closeFromFirstPageCorner(event) {
-    if (!isReady || !isOpen || isClosing || currentIndex > 1) return;
-    var point = event.touches && event.touches.length ? event.touches[0] : event;
-    var rect = bookScene.getBoundingClientRect();
-    var x = point.clientX - rect.left;
-    var y = point.clientY - rect.top;
-    var nearOuterLeftCorner = x <= Math.min(86, rect.width * 0.16);
-    var nearPageTopOrBottom = y <= 86 || y >= rect.height - 86;
-    if (!nearOuterLeftCorner || !nearPageTopOrBottom) return;
-    event.preventDefault();
-    event.stopPropagation();
-    if (event.stopImmediatePropagation) event.stopImmediatePropagation();
-    closeMagazine();
-  }
-
-  coverButtons.forEach(function (button) {
-    button.addEventListener('click', function () {
-      lastOpenTrigger = button;
-      openMagazine();
-    });
-  });
-  backCover.addEventListener('click', closeBackCover);
-  backCover.addEventListener('keydown', function (event) {
-    if (event.key === 'ArrowLeft' || event.key === 'Enter' || event.key === ' ') {
-      event.preventDefault();
-      closeBackCover();
+    if (e.target.closest && e.target.closest('[data-reader-next]')) {
+      if (flip) flip.flipNext();
+      return;
     }
+    /* Clicking the dark surround closes, the book itself does not. */
+    if (e.target === reader || e.target === stage) close();
   });
-  bookScene.addEventListener('mousedown', closeFromFirstPageCorner, true);
-  bookScene.addEventListener('touchstart', closeFromFirstPageCorner, { capture: true, passive: false });
-  bookScene.addEventListener('keydown', function (event) {
-    if (event.key === 'ArrowRight') {
-      event.preventDefault();
-      turnPage('next');
-    } else if (event.key === 'ArrowLeft') {
-      event.preventDefault();
-      turnPage('prev');
-    }
+
+  document.addEventListener('keydown', function (e) {
+    if (reader.hidden) return;
+    if (e.key === 'Escape') { close(); return; }
+    if (!flip) return;
+    if (e.key === 'ArrowRight') { e.preventDefault(); flip.flipNext(); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); flip.flipPrev(); }
   });
-}());
+
+  /* The book is built at a fixed pixel size, so a resize or a phone turning
+   * sideways needs it rebuilt - kept on the same page. */
+  window.addEventListener('resize', function () {
+    if (reader.hidden || !flip) return;
+    window.clearTimeout(resizeTimer);
+    resizeTimer = window.setTimeout(function () {
+      var at = flip.getCurrentPageIndex();
+      destroy();
+      build();
+      if (at > 0) window.setTimeout(function () { if (flip) flip.turnToPage(at); }, 60);
+    }, 250);
+  });
+}
+
+/* The reader's markup sits after this script in the page, so looking the
+ * elements up straight away finds nothing. Wait for the document instead of
+ * depending on where the tag happens to be. */
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initNewsletterReader);
+} else {
+  initNewsletterReader();
+}

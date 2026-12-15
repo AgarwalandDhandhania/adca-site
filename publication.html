@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="assets/css/dynamic.css">
 <link rel="stylesheet" href="assets/css/polish.css">
 <link rel="stylesheet" href="assets/css/header-fix.css?v=2">
-<link rel="stylesheet" href="assets/css/newsletter-editorial.css?v=archive3">
+<link rel="stylesheet" href="assets/css/newsletter-editorial.css?v=reader3">
 </head>
 <body data-page="pub">
 
@@ -53,39 +53,6 @@
 <section class="section publication-issue-section">
   <div class="container prose">
     <h2 class="sec-head sec-head--inline underline publication-section-title"><span class="dark">Monthly</span> <span class="amber">Newsletter</span></h2>
-    <article id="newsletter" class="issue-feature issue-feature--reader" aria-labelledby="issue-feature-title">
-      <div class="issue-feature__copy">
-        <p class="issue-feature__eyebrow"><span></span> September 2026 · Edition 02</p>
-        <h2 id="issue-feature-title">The Bottom Line</h2>
-        <p class="issue-feature__summary">A clear monthly briefing on regulatory updates, compliance dates and business changes, with a brain break at the end.</p>
-        <div class="issue-feature__facts"><span>18 pages</span><span>Monthly briefing</span></div>
-        <div class="issue-feature__actions">
-          <button class="issue-feature__read" type="button" data-open-magazine aria-controls="magazine-book-scene">Read the issue <span aria-hidden="true">→</span></button>
-          <a class="issue-feature__download" href="assets/newsletter/issues/the-bottom-line-september-2026.pdf" download>Download PDF <span aria-hidden="true">↓</span></a>
-        </div>
-        <p class="issue-feature__note">Preview the opening spread or open the reader to browse all 18 pages.</p>
-      </div>
-
-      <section class="magazine-inline-reader" aria-label="Newsletter preview and interactive reader">
-        <div class="magazine-reader-label"><span>INSIDE THE ISSUE</span><span>PREVIEW · 02—03</span></div>
-        <div class="magazine-reader-stage magazine-reader-stage--inline">
-          <div class="magazine-cover-intro" id="magazine-cover-intro">
-            <button class="magazine-cover-trigger" type="button" data-open-magazine aria-controls="magazine-book-scene" aria-label="Open the interactive newsletter reader">
-              <span class="magazine-preview-cover" aria-hidden="true">
-                <img class="magazine-preview-cover-image" src="assets/newsletter/pages/page-01.webp?v=hires2" alt="The Bottom Line September 2026 cover" fetchpriority="high">
-              </span>
-            </button>
-          </div>
-          <div class="magazine-book-scene" id="magazine-book-scene" aria-label="Interactive 18-page newsletter" aria-hidden="true">
-            <div class="magazine-flipbook" id="magazine-flipbook" tabindex="-1" aria-label="The Bottom Line, page 2 of 18"></div>
-          </div>
-          <div class="magazine-back-cover" id="magazine-back-cover" role="button" tabindex="-1" aria-label="Back cover. Click to turn back." aria-hidden="true" hidden>
-            <img src="assets/newsletter/pages/page-18.webp" alt="Agarwal &amp; Dhandhania back cover">
-          </div>
-        </div>
-        <p class="magazine-reader-caption">Tap <span>Read the issue</span> to turn pages</p>
-      </section>
-    </article>
 
     <section class="publication-archive" aria-labelledby="publication-archive-title">
       <div class="publication-archive__head">
@@ -98,37 +65,37 @@
 
       <div class="publication-archive__grid">
         <article class="publication-issue-card publication-issue-card--latest">
-          <a href="assets/newsletter/issues/the-bottom-line-november-2026.pdf" download>
+          <div class="publication-issue-card__face" data-issue-unavailable>
             <div class="publication-issue-card__cover">
               <img src="assets/newsletter/issues/the-bottom-line-november-2026-cover.jpg?v=1" alt="The Bottom Line November 2026 cover" loading="lazy">
               <span class="publication-issue-card__badge">Latest issue</span>
             </div>
             <div class="publication-issue-card__meta"><span>Edition 04</span><span>13 pages</span></div>
             <h3>November 2026</h3>
-            <span class="publication-issue-card__link">Download issue <span aria-hidden="true">→</span></span>
-          </a>
+            <span class="publication-issue-card__link publication-issue-card__link--off">Issue file unavailable</span>
+          </div>
         </article>
 
         <article class="publication-issue-card">
-          <a href="assets/newsletter/issues/the-bottom-line-october-2026.pdf" download>
+          <button class="publication-issue-card__face" type="button" data-issue="october-2026" data-pages="15" data-issue-title="The Bottom Line &mdash; October 2026" data-issue-pdf="assets/newsletter/issues/the-bottom-line-october-2026.pdf" aria-label="Read The Bottom Line, October 2026, 15 pages">
             <div class="publication-issue-card__cover">
               <img src="assets/newsletter/issues/the-bottom-line-october-2026-cover.jpg?v=1" alt="The Bottom Line October 2026 cover" loading="lazy">
             </div>
             <div class="publication-issue-card__meta"><span>Edition 03</span><span>15 pages</span></div>
             <h3>October 2026</h3>
-            <span class="publication-issue-card__link">Download issue <span aria-hidden="true">→</span></span>
-          </a>
+            <span class="publication-issue-card__link">Read issue <span aria-hidden="true">&rarr;</span></span>
+          </button>
         </article>
 
         <article class="publication-issue-card">
-          <a href="assets/newsletter/issues/the-bottom-line-september-2026.pdf" download>
+          <button class="publication-issue-card__face" type="button" data-issue="september-2026" data-pages="18" data-issue-title="The Bottom Line &mdash; September 2026" data-issue-pdf="assets/newsletter/issues/the-bottom-line-september-2026.pdf" aria-label="Read The Bottom Line, September 2026, 18 pages">
             <div class="publication-issue-card__cover">
               <img src="assets/newsletter/issues/the-bottom-line-september-2026-cover.jpg?v=1" alt="The Bottom Line September 2026 cover" loading="lazy">
             </div>
             <div class="publication-issue-card__meta"><span>Edition 02</span><span>18 pages</span></div>
             <h3>September 2026</h3>
-            <span class="publication-issue-card__link">Download issue <span aria-hidden="true">→</span></span>
-          </a>
+            <span class="publication-issue-card__link">Read issue <span aria-hidden="true">&rarr;</span></span>
+          </button>
         </article>
       </div>
     </section>
@@ -213,7 +180,25 @@
 <script src="assets/js/data.js?v=30"></script>
 <script src="assets/js/main.js?v=36"></script>
 <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.min.js"></script>
-<script src="assets/js/magazine.js?v=28"></script>
+<script src="assets/js/magazine.js?v=23"></script>
+
+<!-- ===================== NEWSLETTER READER ===================== -->
+<div class="reader" id="reader" hidden role="dialog" aria-modal="true" aria-label="Newsletter reader">
+  <div class="reader__bar">
+    <p class="reader__title" id="reader-title">The Bottom Line</p>
+    <div class="reader__tools">
+      <button class="reader__nav" type="button" data-reader-prev aria-label="Previous page">&#8249;</button>
+      <span class="reader__count" id="reader-count" aria-live="polite"></span>
+      <button class="reader__nav" type="button" data-reader-next aria-label="Next page">&#8250;</button>
+      <a class="reader__pdf" id="reader-pdf" href="#" download>Download PDF</a>
+      <button class="reader__close" type="button" data-reader-close aria-label="Close reader">&#10005;</button>
+    </div>
+  </div>
+  <div class="reader__stage" id="reader-stage">
+    <div class="reader__book" id="reader-book"></div>
+  </div>
+  <p class="reader__hint">Drag a corner, or use the arrow keys</p>
+</div>
 </body>
 </html>
 
