@@ -75,6 +75,14 @@
         iconAnchor: [15, 15]
       });
     }
+    /* Where the outline sits: its corners are the extent of India as drawn -
+     * Kanyakumari to the northernmost claimed Jammu & Kashmir, the Gujarat
+     * coast to easternmost Arunachal Pradesh. */
+    var INDIA = {
+      src: 'assets/img/india-map.png?v=1',
+      bounds: [[8.07, 68.14], [37.08, 97.42]]
+    };
+
     function initMap() {
       if (!window.L) {
         if (mapFallback) {
@@ -83,22 +91,35 @@
         }
         return;
       }
+      /* The map is drawn from the firm's own outline of India rather than
+       * from street tiles. OpenStreetMap renders Jammu & Kashmir along the
+       * Line of Control, which leaves Pakistan-occupied Kashmir and Aksai
+       * Chin outside India - a depiction that may not be published here.
+       * This outline carries the full extent of the country.
+       *
+       * EPSG4326 is the plain latitude/longitude projection the outline was
+       * drawn in, so every office still goes on by its own coordinates and
+       * lands where it belongs. In Leaflet's usual Mercator the same image
+       * would stretch and the pins would drift north. */
       map = L.map(mapCanvas, {
+        crs: L.CRS.EPSG4326,
         zoomControl: true,
         scrollWheelZoom: false,
-        zoomSnap: 0.5,
-        minZoom: 4,
-        maxZoom: 17,
-        attributionControl: true
+        /* Free zoom rather than half steps: fitting the country to a narrow
+         * phone needs a fractional zoom, and snapping rounded it up until the
+         * north-east was cut off the side. */
+        zoomSnap: 0,
+        minZoom: 3,
+        maxZoom: 9,
+        attributionControl: false
       });
-      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        maxZoom: 19,
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>'
+      L.imageOverlay(INDIA.src, INDIA.bounds, {
+        alt: 'Map of India',
+        className: 'camp-map-india'
       }).addTo(map);
-      map.fitBounds(offices.map(function (office) { return [office.lat, office.lon]; }), {
-        padding: [38, 38],
-        maxZoom: 5.5
-      });
+      map.setMaxBounds([[INDIA.bounds[0][0] - 6, INDIA.bounds[0][1] - 6],
+                        [INDIA.bounds[1][0] + 6, INDIA.bounds[1][1] + 6]]);
+      map.fitBounds(INDIA.bounds, { padding: [26, 26] });
       offices.forEach(function (office, index) {
         var marker = L.marker([office.lat, office.lon], {
           icon: markerIcon(office, index),
@@ -109,7 +130,46 @@
         marker.on('click', function () { showOffice(office.city, true); });
         markers[office.city] = marker;
       });
-      window.setTimeout(function () { map.invalidateSize(); }, 100);
+      /* Leaflet measures the container as the page is still settling, so the
+       * zoom it first works out can be wrong - on a phone it came out one
+       * notch too wide and cut the north-east off the side. Re-measure, then
+       * fit again, and keep doing so when the window changes until the
+       * reader takes the map over. */
+      var owned = false;
+      var fitting = false;
+      /* fitBounds fires zoomstart itself, so without this guard the first
+       * re-fit marked the map as taken over and every later one was skipped -
+       * leaving Leaflet's first, stale measurement of the container in place. */
+      map.on('zoomstart dragstart', function () { if (!fitting) owned = true; });
+      function fitIndia() {
+        if (owned) return;
+        fitting = true;
+        map.invalidateSize(false);
+        map.fitBounds(INDIA.bounds, { padding: [26, 26] });
+        window.setTimeout(function () { fitting = false; }, 0);
+      }
+      /* The stage settles to its final size after Leaflet has already
+       * measured it - on a phone it was still reading 361px for a box that
+       * ends up 319px, which fitted the country 14px too wide and cut the
+       * north-east off the side. Timers only guessed at when that settles;
+       * watching the box itself is exact, and also covers a phone turning
+       * sideways. */
+      var fitTimer = 0;
+      function scheduleFit() {
+        window.clearTimeout(fitTimer);
+        fitTimer = window.setTimeout(fitIndia, 60);
+      }
+      if ('ResizeObserver' in window) {
+        new ResizeObserver(scheduleFit).observe(mapCanvas);
+      }
+      /* Timed re-fits as well as the observer, not instead of it: an embedded
+       * or backgrounded page may not deliver observer callbacks at all, and
+       * then the country would keep whatever size Leaflet first guessed. */
+      window.setTimeout(fitIndia, 120);
+      window.setTimeout(fitIndia, 700);
+      window.addEventListener('load', scheduleFit);
+      window.addEventListener('resize', scheduleFit);
+      window.addEventListener('orientationchange', scheduleFit);
     }
     function renderMarkers(matched) {
       if (!map) return;
