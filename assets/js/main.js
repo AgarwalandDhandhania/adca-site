@@ -399,6 +399,9 @@
     var rows = D.journey;
     var peak = rows.reduce(function (m, r) { return Math.max(m, r.staff); }, 1);
 
+    list.className = 'jny__list';
+    buildChart(list, rows, peak);
+
     list.innerHTML = rows.map(function (r, i) {
       var prev = i ? rows[i - 1] : null;
       var deltas = [];
@@ -414,10 +417,15 @@
         : '';
       var note = r.note ? '<p class="journey__note">' + r.note + '</p>' : '';
 
-      return '<li class="about-timeline__step journey__step about-reveal" data-journey-step>' +
-        '<span class="about-timeline__marker">' + (i + 1 < 10 ? '0' : '') + (i + 1) + '</span>' +
-        '<div class="about-timeline__date">' + r.year + '</div>' +
-        '<div class="about-timeline__content">' +
+      var span = i ? (r.year - prev.year) + ' years on' : 'The beginning';
+
+      return '<li class="jny__item journey__step" data-journey-step>' +
+        '<span class="jny__node" aria-hidden="true"><i></i></span>' +
+        '<article class="jny__card">' +
+          '<header class="jny__head">' +
+            '<span class="jny__year">' + r.year + '</span>' +
+            '<span class="jny__tag">' + span + '</span>' +
+          '</header>' +
           '<div class="journey__figs">' +
             '<span class="journey__fig"><b data-journey-num="' + r.offices + '">0</b>' +
               '<i>' + (r.offices === 1 ? 'office' : 'offices') + '</i></span>' +
@@ -427,17 +435,85 @@
           '<span class="journey__bar"><i style="width:' +
             Math.max(3, Math.round(r.staff / peak * 100)) + '%"></i></span>' +
           since + note +
-        '</div>' +
+        '</article>' +
       '</li>';
     }).join('');
 
     wireJourney(list);
   }
 
+  /* The same numbers as a curve, drawn once from the data. Scaled linearly,
+   * so the long flat start and the climb after 2009 are the real shape of the
+   * firm's growth rather than a flattering curve. */
+  function buildChart(list, rows, peak) {
+    if (list.parentNode.classList.contains('jny')) return;
+    var W = 620;
+    var H = 128;
+    var pad = 10;
+    var pts = rows.map(function (r, i) {
+      return {
+        x: pad + (W - pad * 2) * (i / (rows.length - 1)),
+        y: pad + (H - pad * 2) * (1 - r.staff / peak),
+        r: r
+      };
+    });
+    var line = pts.map(function (p, i) {
+      return (i ? 'L' : 'M') + p.x.toFixed(1) + ' ' + p.y.toFixed(1);
+    }).join(' ');
+    var area = line + ' L' + pts[pts.length - 1].x.toFixed(1) + ' ' + H +
+      ' L' + pts[0].x.toFixed(1) + ' ' + H + ' Z';
+
+    var dots = pts.map(function (p, i) {
+      return '<circle class="jny__dot" data-journey-dot="' + i + '" cx="' +
+        p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="4"></circle>';
+    }).join('');
+
+    var wrap = document.createElement('figure');
+    wrap.className = 'jny__chart';
+    wrap.innerHTML =
+      '<figcaption class="jny__chart-cap">' +
+        '<span>People</span>' +
+        '<b>' + rows[0].staff + ' → ' + peak + '</b>' +
+        '<span>' + rows[0].year + '–' + rows[rows.length - 1].year + '</span>' +
+      '</figcaption>' +
+      '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" ' +
+        'role="img" aria-label="Headcount from ' + rows[0].staff + ' in ' +
+        rows[0].year + ' to ' + peak + ' in ' + rows[rows.length - 1].year + '">' +
+        '<defs><linearGradient id="jnyFill" x1="0" y1="0" x2="0" y2="1">' +
+          '<stop offset="0%" stop-color="#19653e" stop-opacity=".22"/>' +
+          '<stop offset="100%" stop-color="#19653e" stop-opacity="0"/>' +
+        '</linearGradient></defs>' +
+        '<path class="jny__area" d="' + area + '" fill="url(#jnyFill)"/>' +
+        '<path class="jny__line" d="' + line + '"/>' +
+        dots +
+      '</svg>';
+    /* The section is a two-column grid - milestones beside the principles
+     * card - so the chart has to share the list's column rather than become
+     * a third child and push the card onto its own row. */
+    var holder = document.createElement('div');
+    holder.className = 'jny';
+    list.parentNode.insertBefore(holder, list);
+    holder.appendChild(wrap);
+    holder.appendChild(list);
+  }
+
   function wireJourney(list) {
     var steps = list.querySelectorAll('[data-journey-step]');
     var reduced = window.matchMedia &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var dots = list.parentNode.querySelectorAll('[data-journey-dot]');
+
+    /* The rail fills to the step being read and the matching point on the
+     * curve lights up, so the chart and the list say the same thing. */
+    function mark(index) {
+      if (index < 0) return;
+      var pct = steps.length < 2 ? 100 : (index / (steps.length - 1)) * 100;
+      list.style.setProperty('--jny-progress', pct.toFixed(2) + '%');
+      Array.prototype.forEach.call(dots, function (d, i) {
+        d.classList.toggle('is-on', i <= index);
+        d.classList.toggle('is-here', i === index);
+      });
+    }
 
     /* Without motion, or without an observer, show the real figures at once
      * rather than leaving zeroes on screen. */
@@ -455,7 +531,10 @@
         settle(s);
         s.classList.add('is-seen', 'is-visible');
       });
-      if (steps.length) steps[steps.length - 1].classList.add('is-current');
+      if (steps.length) {
+        steps[steps.length - 1].classList.add('is-current');
+        mark(steps.length - 1);
+      }
       return;
     }
 
@@ -490,6 +569,7 @@
         if (entry.intersectionRatio >= 0.5) {
           steps.forEach(function (s) { s.classList.remove('is-current'); });
           entry.target.classList.add('is-current');
+          mark(Array.prototype.indexOf.call(steps, entry.target));
         }
       });
     }, { threshold: [0.01, 0.5], rootMargin: '0px 0px -10% 0px' });

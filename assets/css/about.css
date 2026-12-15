@@ -860,3 +860,151 @@
 @media(max-width:900px){
   .about-fact:nth-child(3){grid-column:1 / -1;border-right:0}
 }
+/* ===================== JOURNEY (redesign) =============================
+   The milestone list was a plain indented timeline. It is now a rail of
+   cards with a progress line that follows the reader, above a curve drawn
+   from the same numbers, so the section shows the shape of the growth as
+   well as listing it. */
+.jny__chart{
+  margin:0 0 26px;
+  padding:16px 18px 6px;
+  border:1px solid #e3e9e4;
+  border-radius:14px;
+  background:linear-gradient(180deg,#fbfcfb,#fff);
+}
+.jny__chart-cap{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:6px;
+  font-size:11.5px;
+  letter-spacing:.09em;
+  text-transform:uppercase;
+  color:#8a938e;
+}
+.jny__chart-cap b{
+  font-family:var(--font-head,inherit);
+  font-size:15px;
+  letter-spacing:.02em;
+  color:var(--green,#19653e);
+}
+.jny__chart svg{display:block;width:100%;height:118px}
+.jny__line{
+  fill:none;
+  stroke:var(--green,#19653e);
+  stroke-width:2.5;
+  stroke-linejoin:round;
+  stroke-linecap:round;
+  vector-effect:non-scaling-stroke;
+}
+.jny__dot{
+  fill:#fff;
+  stroke:#c8d4cc;
+  stroke-width:2;
+  vector-effect:non-scaling-stroke;
+  transition:fill .3s,stroke .3s,r .3s;
+}
+.jny__dot.is-on{stroke:var(--green,#19653e)}
+.jny__dot.is-here{fill:var(--orange,#f6a12a);stroke:var(--orange,#f6a12a);r:6}
+
+/* ---- the rail ---- */
+.jny__list{
+  --jny-progress:0%;
+  position:relative;
+  list-style:none;
+  margin:0;
+  padding:0 0 0 34px;
+}
+.jny__list::before,
+.jny__list::after{
+  content:"";
+  position:absolute;
+  left:9px;
+  top:10px;
+  bottom:10px;
+  width:2px;
+  border-radius:2px;
+}
+.jny__list::before{background:#e3e9e4}
+.jny__list::after{
+  bottom:auto;
+  height:var(--jny-progress);
+  background:linear-gradient(180deg,var(--green,#19653e),var(--orange,#f6a12a));
+  transition:height .55s cubic-bezier(.22,.61,.36,1);
+}
+
+.jny__item{position:relative;padding:0 0 18px}
+.jny__item:last-child{padding-bottom:0}
+.jny__node{
+  position:absolute;
+  left:-34px;
+  top:26px;
+  display:grid;
+  place-items:center;
+  width:20px;
+  height:20px;
+  border-radius:50%;
+  background:#fff;
+  box-shadow:0 0 0 2px #e3e9e4;
+  transition:box-shadow .3s;
+}
+.jny__node i{
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:#c8d4cc;
+  transition:background .3s,transform .3s;
+}
+.jny__item.is-current .jny__node{box-shadow:0 0 0 2px var(--orange,#f6a12a)}
+.jny__item.is-current .jny__node i{background:var(--orange,#f6a12a);transform:scale(1.25)}
+
+/* ---- the card ---- */
+.jny__card{
+  padding:18px 20px 20px;
+  border:1px solid #e6ece7;
+  border-left:3px solid #e6ece7;
+  border-radius:12px;
+  background:#fff;
+  transition:border-left-color .3s,box-shadow .3s,transform .3s;
+}
+.jny__item.is-current .jny__card{
+  border-left-color:var(--green,#19653e);
+  box-shadow:0 10px 26px rgba(20,52,31,.08);
+  transform:translateX(2px);
+}
+.jny__head{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:12px;
+}
+.jny__year{
+  font-family:var(--font-head,inherit);
+  font-size:21px;
+  font-weight:700;
+  letter-spacing:.02em;
+  color:#1d2b24;
+}
+.jny__tag{
+  font-size:11px;
+  letter-spacing:.09em;
+  text-transform:uppercase;
+  color:#9aa39e;
+  white-space:nowrap;
+}
+
+@media(max-width:560px){
+  .jny__list{padding-left:26px}
+  .jny__list::before,.jny__list::after{left:5px}
+  .jny__node{left:-26px;width:16px;height:16px}
+  .jny__card{padding:15px 15px 17px}
+  .jny__year{font-size:19px}
+  .jny__chart svg{height:96px}
+  .jny__tag{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .jny__list::after,.jny__card,.jny__node,.jny__node i,.jny__dot{transition:none}
+}
+.jny{min-width:0}
