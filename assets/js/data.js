@@ -67,8 +67,8 @@ window.ADCA = {
      not supplied one yet; the card falls back to the person's initials so a
      missing picture never leaves a blank tile. */
   people: [
-    { name: 'Alok Dhandhania',    pre: 'CA',          role: 'Managing Partner',        photo: 'alok-dhandhania',    tier: 'head',   linkedin: null },
     { name: 'Sanjay Agarwal',     pre: 'CA',          role: 'Managing Partner',        photo: 'sanjay-agarwal',     tier: 'head',   linkedin: null },
+    { name: 'Alok Dhandhania',    pre: 'CA',          role: 'Managing Partner',        photo: 'alok-dhandhania',    tier: 'head',   linkedin: null },
     { name: 'Harvi Dalal',        pre: 'ADV',         role: 'Chief Executive Officer', photo: 'harvi-dalal',        tier: 'leader', linkedin: null },
     { name: 'Tushar Vegad',       pre: 'CA',          role: 'Partner',                 photo: 'tushar-vegad',       tier: 'leader', linkedin: null },
     { name: 'Sanchika Agarwal',   pre: 'CA',          role: 'Partner',                 photo: 'sanchika-agarwal',   tier: 'leader', linkedin: null },
@@ -88,7 +88,7 @@ window.ADCA = {
     { year: 2009, offices: 5, staff: 110 },
     { year: 2016, offices: 5, staff: 150 },
     { year: 2022, offices: 7, staff: 320 },
-    { year: 2026, offices: 8, staff: 520, note: 'Seven partners and a PAN India practice across audit, tax, advisory and risk.' }
+    { year: 2026, offices: 8, staff: 520, note: 'A PAN India practice across audit, tax, advisory and risk.' }
   ],
 
   /* ---- about (home + about page) ------------------------------------- */
@@ -308,7 +308,7 @@ window.ADCA = {
 
   /* ---- team ---------------------------------------------------------- */
   team: {
-    intro: 'Our people are our underpinning strength. The firm profile describes seven partners handling operations PAN India, supported by more than 300 professionals and support staff across accountancy, finance, law, technology and risk.',
+    intro: 'Our people are our underpinning strength: a PAN India practice supported by professionals and support staff across accountancy, finance, law, technology and risk.',
     intro2: 'A dedicated learning and knowledge culture helps our people stay current and deliver clear, considered advice. We value professional integrity, collaboration and practical service to clients.',
     designations: [
       'Chartered Accountants (CA)', 'Cost &amp; Management Accountants (CMA)',
