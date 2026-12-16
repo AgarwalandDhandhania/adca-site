@@ -1008,3 +1008,94 @@
   .jny__list::after,.jny__card,.jny__node,.jny__node i,.jny__dot{transition:none}
 }
 .jny{min-width:0}
+
+/* ===================== INDUSTRY TILES (photo grid) ===================
+   The tiles were emoji in bordered boxes, which read as a cartoon and
+   dated the section. Each is now a photograph with the industry name on
+   it: no card frame, no badge, no coloured bar - the picture is the tile.
+   The old .industry-card rules are left alone; these are new classes, so
+   the capability cards higher up the page are untouched. */
+.ind-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(192px,1fr));
+  gap:14px;
+  border:0;
+  background:none;
+  padding:0;
+}
+.ind-tile{
+  position:relative;
+  display:block;
+  aspect-ratio:3 / 2;
+  margin:0;
+  overflow:hidden;
+  border-radius:14px;
+  background:#16241c;
+  isolation:isolate;
+  transition:transform .35s cubic-bezier(.22,.61,.36,1),box-shadow .35s;
+}
+.ind-tile__photo{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  /* Photographs from two dozen sources never match. Muting the colour and
+     lifting the contrast a little pulls them into one family, and the green
+     wash below ties them to the brand. */
+  filter:saturate(.72) contrast(1.06);
+  transform:scale(1.02);
+  transition:transform .55s cubic-bezier(.22,.61,.36,1),filter .35s;
+}
+.ind-tile__veil{
+  position:absolute;
+  inset:0;
+  background:
+    linear-gradient(180deg,rgba(10,32,21,.12) 0%,rgba(10,32,21,.58) 58%,rgba(8,28,18,.86) 100%),
+    linear-gradient(140deg,rgba(25,101,62,.42),transparent 62%);
+  transition:opacity .35s;
+}
+.ind-tile h3{
+  position:absolute;
+  left:14px;
+  right:14px;
+  bottom:12px;
+  z-index:1;
+  margin:0;
+  font-family:var(--font-head,inherit);
+  font-size:15px;
+  font-weight:700;
+  line-height:1.25;
+  letter-spacing:.01em;
+  color:#fff;
+  text-shadow:0 1px 10px rgba(0,0,0,.45);
+}
+.ind-tile h3::after{
+  content:"";
+  display:block;
+  width:26px;
+  height:3px;
+  margin-top:7px;
+  border-radius:2px;
+  background:var(--orange,#f6a12a);
+  transform-origin:left;
+  transform:scaleX(0);
+  transition:transform .35s cubic-bezier(.22,.61,.36,1);
+}
+.ind-tile:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(16,42,28,.26)}
+.ind-tile:hover .ind-tile__photo{transform:scale(1.09);filter:saturate(.95) contrast(1.04)}
+.ind-tile:hover .ind-tile__veil{opacity:.82}
+.ind-tile:hover h3::after{transform:scaleX(1)}
+
+@media (max-width:860px){
+  .ind-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:11px}
+  .ind-tile h3{font-size:13.5px;left:11px;right:11px;bottom:10px}
+}
+@media (max-width:420px){
+  .ind-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+}
+@media (prefers-reduced-motion:reduce){
+  .ind-tile,.ind-tile__photo,.ind-tile h3::after{transition:none}
+  .ind-tile:hover{transform:none}
+  .ind-tile:hover .ind-tile__photo{transform:scale(1.02)}
+}
