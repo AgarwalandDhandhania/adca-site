@@ -414,8 +414,8 @@
       return '<figure class="person">' +
         '<span class="person__face">' + face + '</span>' +
         '<figcaption>' +
-          '<span class="person__pre">' + p.pre + '</span>' +
-          '<span class="person__name">' + p.name + '</span>' +
+          '<span class="person__name"><i class="person__pre">' + p.pre +
+            '</i> ' + p.name + '</span>' +
           '<span class="person__role">' + p.role + '</span>' +
           li +
         '</figcaption>' +

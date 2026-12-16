@@ -833,23 +833,19 @@ footer .newsletter button:hover::after,
   color:rgba(255,255,255,.82);
 }
 /* The qualification and the profile link are the part that moves. */
-.person__pre,
 .person__li{
   opacity:0;
   transform:translateY(8px);
   transition:opacity .3s,transform .35s cubic-bezier(.22,.61,.36,1),background .2s,color .2s;
 }
+/* The qualification reads as part of the name - "CA Sanjay Agarwal" - rather
+   than as a badge sitting above it. Amber on the dark gradient sets it apart
+   without turning it into a separate object. */
 .person__pre{
-  display:inline-block;
-  margin-bottom:7px;
-  padding:3px 9px;
-  border-radius:999px;
-  background:var(--orange,#f6a12a);
-  font-size:10.5px;
+  font-style:normal;
   font-weight:700;
-  letter-spacing:.11em;
-  text-transform:uppercase;
-  color:#1b1205;
+  letter-spacing:.03em;
+  color:var(--orange,#f6a12a);
 }
 .person__li{
   display:inline-grid;place-items:center;
@@ -860,25 +856,22 @@ footer .newsletter button:hover::after,
 }
 .person__li svg{width:15px;height:15px;fill:currentColor}
 .person__li:hover{background:#fff;color:var(--deep,#00562a)}
-.person:hover .person__pre,
-.person:focus-within .person__pre,
 .person:hover .person__li,
 .person:focus-within .person__li{opacity:1;transform:translateY(0)}
 
 /* No hover on a touch screen, so nothing may be hidden behind one. */
 @media (hover:none){
-  .person__pre,.person__li{opacity:1;transform:none}
+  .person__li{opacity:1;transform:none}
 }
 @media (max-width:560px){
   .people-grid,.people-grid--head{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
   .person figcaption{padding:40px 10px 11px}
   .person__name{font-size:13.5px}
   .person__role{font-size:11px}
-  .person__pre{font-size:9.5px;padding:2px 7px;margin-bottom:5px}
 }
 @media (prefers-reduced-motion:reduce){
-  .person,.person__face img,.person figcaption,.person__pre,.person__li{transition:none}
+  .person,.person__face img,.person figcaption,.person__li{transition:none}
   .person:hover{transform:none}
   .person:hover .person__face img{transform:none}
-  .person__pre,.person__li{opacity:1;transform:none}
+  .person__li{opacity:1;transform:none}
 }
