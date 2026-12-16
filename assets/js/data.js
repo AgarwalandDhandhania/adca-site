@@ -62,6 +62,21 @@ window.ADCA = {
     { n: 112,  suffix: '+', label: 'Camp Offices' }
   ],
 
+  /* ---- people ---------------------------------------------------------
+     Order is seniority, not alphabetical. photo is null where the firm has
+     not supplied one yet; the card falls back to the person's initials so a
+     missing picture never leaves a blank tile. */
+  people: [
+    { name: 'Harvi Dalal',        pre: 'ADV',         role: 'Chief Executive Officer', photo: 'harvi-dalal' },
+    { name: 'Alok Dhandhania',    pre: 'CA',          role: 'Managing Partner',        photo: 'alok-dhandhania' },
+    { name: 'Sanjay Agarwal',     pre: 'CA',          role: 'Managing Partner',        photo: 'sanjay-agarwal' },
+    { name: 'Tushar Vegad',       pre: 'CA',          role: 'Partner',                 photo: 'tushar-vegad' },
+    { name: 'Sanchika Agarwal',   pre: 'CA',          role: 'Partner',                 photo: 'sanchika-agarwal' },
+    { name: 'Parameshwaran Iyer', pre: 'CA',          role: 'Partner',                 photo: 'parameshwaran-iyer' },
+    { name: 'Chirag Majmudar',    pre: 'CPA (Aust.)', role: 'Associate',               photo: 'chirag-majmudar' },
+    { name: 'Nidhi Darak',        pre: 'CA',          role: 'Assistant Associate',     photo: null }
+  ],
+
   /* ---- journey --------------------------------------------------------
      Offices and people at each step, as recorded by the firm. The section
      is built from this list, so a new milestone is one line here. The last

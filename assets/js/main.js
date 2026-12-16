@@ -386,6 +386,30 @@
     }
   }
 
+  /* ---- people ---------------------------------------------------------
+     The team grid. A person without a photo shows their initials rather
+     than a gap, so the row never breaks when someone's picture is missing. */
+  function renderPeople() {
+    var box = document.getElementById('people-grid');
+    if (!box || !D.people) return;
+    box.innerHTML = D.people.map(function (p) {
+      var initials = p.name.split(/\s+/).map(function (w) { return w[0]; })
+        .join('').slice(0, 2).toUpperCase();
+      var face = p.photo
+        ? '<img src="assets/img/team/' + p.photo + '.webp?v=1" alt="' + p.name +
+          '" loading="lazy" width="520" height="650" decoding="async">'
+        : '<span class="person__initials" aria-hidden="true">' + initials + '</span>';
+      return '<figure class="person">' +
+        '<span class="person__face">' + face + '</span>' +
+        '<figcaption>' +
+          '<span class="person__pre">' + p.pre + '</span>' +
+          '<span class="person__name">' + p.name + '</span>' +
+          '<span class="person__role">' + p.role + '</span>' +
+        '</figcaption>' +
+      '</figure>';
+    }).join('');
+  }
+
   /* ---- journey --------------------------------------------------------
      Built from D.journey, so the section is a list of facts rather than
      three hand-written paragraphs. Each step carries its offices and its
@@ -944,6 +968,7 @@
     renderServiceTiles();
     renderServiceDetail();
     renderWhy();
+    renderPeople();
     renderJourney();
     renderDesignations();
     renderBranches();
