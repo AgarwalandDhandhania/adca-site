@@ -50,8 +50,8 @@ window.ADCA = {
   /* ---- hero slider --------------------------------------------------- */
   slides: [
     { img: 'assets/img/2.png',
-      h: 'Practical advice for <span>business at every stage</span>',
-      p: 'Audit, tax, assurance and business advisory for organisations across India.',
+      h: 'Rooted in Trust.<br><span>Driven by Excellence</span>',
+      p: 'Delivering excellence in Audit, Assurance, Consultancy, Business Advisory and many more through decades of professional commitment.',
       cta: 'Who We Are', href: 'about.html#who' }
   ],
 
