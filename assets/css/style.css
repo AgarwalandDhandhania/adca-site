@@ -770,7 +770,6 @@ footer .newsletter button:hover::after,
   display:grid;
   grid-template-columns:repeat(3,minmax(0,1fr));
   gap:20px;
-  max-width:980px;
   margin-top:22px;
 }
 /* Two cards on the same column width as the rows of three, centred rather
@@ -897,4 +896,12 @@ footer .newsletter button:hover::after,
 /* Two class names, because redesign.css and dynamic.css both load after
    this file and set .prose{max-width:790px}; a single class ties on
    specificity and loses on order. */
-.prose.prose--wide{max-width:none}
+.prose.prose--wide{
+  /* Capping the grid alone left it against the left edge of a wider column,
+     with the empty remainder on the right. The whole column is sized and
+     centred instead, so the headings start where the cards start and both
+     margins match. */
+  max-width:980px;
+  margin-left:auto;
+  margin-right:auto;
+}
