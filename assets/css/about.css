@@ -1099,3 +1099,8 @@
   .ind-tile:hover{transform:none}
   .ind-tile:hover .ind-tile__photo{transform:scale(1.02)}
 }
+
+/* The journey timeline is gone; the principles card was its neighbour in a
+   two-column grid and would otherwise sit in a half-width column on its own. */
+.about-journey--solo{display:block}
+.about-journey--solo .about-principles{max-width:none}
