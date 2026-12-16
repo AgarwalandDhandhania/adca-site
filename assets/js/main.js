@@ -390,24 +390,45 @@
      The team grid. A person without a photo shows their initials rather
      than a gap, so the row never breaks when someone's picture is missing. */
   function renderPeople() {
-    var box = document.getElementById('people-grid');
-    if (!box || !D.people) return;
-    box.innerHTML = D.people.map(function (p) {
+    var head = document.getElementById('people-lead');
+    var rest = document.getElementById('people-grid');
+    if (!rest || !D.people) return;
+
+    var LI = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
+      '<path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-.95 1.83-1.95 3.76-1.95 4.02 0 4.76 2.5 4.76 5.76V21h-4v-5.5c0-1.31-.02-3-1.9-3-1.9 0-2.19 1.42-2.19 2.9V21H9z"/></svg>';
+
+    function card(p) {
       var initials = p.name.split(/\s+/).map(function (w) { return w[0]; })
         .join('').slice(0, 2).toUpperCase();
       var face = p.photo
-        ? '<img src="assets/img/team/' + p.photo + '.webp?v=1" alt="' + p.name +
+        ? '<img src="assets/img/team/' + p.photo + '.webp?v=2" alt="' + p.name +
           '" loading="lazy" width="520" height="650" decoding="async">'
         : '<span class="person__initials" aria-hidden="true">' + initials + '</span>';
+      /* The icon is a link only where a profile has been supplied; otherwise
+       * it is left out, rather than sending the reader somewhere that is not
+       * this person. */
+      var li = p.linkedin
+        ? '<a class="person__li" href="' + p.linkedin + '" target="_blank" rel="noopener noreferrer"' +
+          ' aria-label="' + p.name + ' on LinkedIn">' + LI + '</a>'
+        : '';
       return '<figure class="person">' +
         '<span class="person__face">' + face + '</span>' +
         '<figcaption>' +
           '<span class="person__pre">' + p.pre + '</span>' +
           '<span class="person__name">' + p.name + '</span>' +
           '<span class="person__role">' + p.role + '</span>' +
+          li +
         '</figcaption>' +
       '</figure>';
-    }).join('');
+    }
+
+    function fill(box, tier) {
+      if (!box) return;
+      box.innerHTML = D.people.filter(function (p) { return p.tier === tier; })
+        .map(card).join('');
+    }
+    fill(head, 'head');
+    fill(rest, 'leader');
   }
 
   /* ---- journey --------------------------------------------------------

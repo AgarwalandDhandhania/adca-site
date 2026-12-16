@@ -67,14 +67,14 @@ window.ADCA = {
      not supplied one yet; the card falls back to the person's initials so a
      missing picture never leaves a blank tile. */
   people: [
-    { name: 'Harvi Dalal',        pre: 'ADV',         role: 'Chief Executive Officer', photo: 'harvi-dalal' },
-    { name: 'Alok Dhandhania',    pre: 'CA',          role: 'Managing Partner',        photo: 'alok-dhandhania' },
-    { name: 'Sanjay Agarwal',     pre: 'CA',          role: 'Managing Partner',        photo: 'sanjay-agarwal' },
-    { name: 'Tushar Vegad',       pre: 'CA',          role: 'Partner',                 photo: 'tushar-vegad' },
-    { name: 'Sanchika Agarwal',   pre: 'CA',          role: 'Partner',                 photo: 'sanchika-agarwal' },
-    { name: 'Parameshwaran Iyer', pre: 'CA',          role: 'Partner',                 photo: 'parameshwaran-iyer' },
-    { name: 'Chirag Majmudar',    pre: 'CPA (Aust.)', role: 'Associate',               photo: 'chirag-majmudar' },
-    { name: 'Nidhi Darak',        pre: 'CA',          role: 'Assistant Associate',     photo: null }
+    { name: 'Alok Dhandhania',    pre: 'CA',          role: 'Managing Partner',        photo: 'alok-dhandhania',    tier: 'head',   linkedin: null },
+    { name: 'Sanjay Agarwal',     pre: 'CA',          role: 'Managing Partner',        photo: 'sanjay-agarwal',     tier: 'head',   linkedin: null },
+    { name: 'Harvi Dalal',        pre: 'ADV',         role: 'Chief Executive Officer', photo: 'harvi-dalal',        tier: 'leader', linkedin: null },
+    { name: 'Tushar Vegad',       pre: 'CA',          role: 'Partner',                 photo: 'tushar-vegad',       tier: 'leader', linkedin: null },
+    { name: 'Sanchika Agarwal',   pre: 'CA',          role: 'Partner',                 photo: 'sanchika-agarwal',   tier: 'leader', linkedin: null },
+    { name: 'Parameshwaran Iyer', pre: 'CA',          role: 'Partner',                 photo: 'parameshwaran-iyer', tier: 'leader', linkedin: null },
+    { name: 'Chirag Majmudar',    pre: 'CPA (Aust.)', role: 'Associate',               photo: 'chirag-majmudar',    tier: 'leader', linkedin: null },
+    { name: 'Nidhi Darak',        pre: 'CA',          role: 'Assistant Associate',     photo: null,                 tier: 'leader', linkedin: null }
   ],
 
   /* ---- journey --------------------------------------------------------
