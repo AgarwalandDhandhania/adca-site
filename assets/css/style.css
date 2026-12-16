@@ -773,7 +773,15 @@ footer .newsletter button:hover::after,
   max-width:980px;
   margin-top:22px;
 }
-.people-grid--head{grid-template-columns:repeat(3,minmax(0,1fr))}
+/* Two cards on the same column width as the rows of three, centred rather
+   than left in the first two cells - otherwise the first row carried an empty
+   third cell and the page looked lopsided above two full rows. The track is
+   worked out from the grid's own width, so it holds at any size: three
+   columns and two gaps, the same arithmetic the rows below use. */
+.people-grid--head{
+  grid-template-columns:repeat(2,calc((100% - 40px) / 3));
+  justify-content:center;
+}
 
 .person{
   position:relative;
