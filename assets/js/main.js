@@ -401,7 +401,7 @@
       var initials = p.name.split(/\s+/).map(function (w) { return w[0]; })
         .join('').slice(0, 2).toUpperCase();
       var face = p.photo
-        ? '<img src="assets/img/team/' + p.photo + '.webp?v=2" alt="' + p.name +
+        ? '<img src="assets/img/team/' + p.photo + '.webp?v=3" alt="' + p.name +
           '" loading="lazy" width="520" height="650" decoding="async">'
         : '<span class="person__initials" aria-hidden="true">' + initials + '</span>';
       /* The icon is a link only where a profile has been supplied; otherwise

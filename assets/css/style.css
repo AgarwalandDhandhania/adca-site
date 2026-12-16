@@ -767,7 +767,7 @@ footer .newsletter button:hover::after,
   margin-top:22px;
 }
 .people-grid--head{
-  grid-template-columns:repeat(auto-fit,minmax(250px,330px));
+  grid-template-columns:repeat(auto-fit,minmax(230px,286px));
   justify-content:start;
 }
 
@@ -789,7 +789,7 @@ footer .newsletter button:hover::after,
   width:100%;
   height:100%;
   object-fit:cover;
-  object-position:50% 16%;
+  object-position:50% 50%;
   transition:transform .6s cubic-bezier(.22,.61,.36,1);
 }
 .person:hover .person__face img{transform:scale(1.06)}
