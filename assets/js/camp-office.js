@@ -65,10 +65,13 @@
       var label = escapeHtml(office.city + ' \u00b7 ' + office.state);
       var aria = 'View ' + escapeHtml(office.city) + ', ' + escapeHtml(office.state) +
         (office.kind === 'Head Office' ? ' head office' : ' branch office');
+      /* A short stagger so the pins arrive one after another. */
+      var delay = Math.min(index * 70, 700);
       return '<button class="camp-office-pin' + (office.city === activeCity ? ' is-active' : '') +
         '" type="button" data-city="' + escapeHtml(office.city) + '" aria-label="' + aria +
         '" aria-pressed="' + (office.city === activeCity) + '" title="' + label +
-        '" data-label="' + label + '"><span>' + number + '</span></button>';
+        '" data-label="' + label + '" style="animation-delay:' + delay + 'ms">' +
+        '<span>' + number + '</span></button>';
     }
     /* Where the map opens: the whole country in view, Kashmir to Kanyakumari. */
     var INDIA = {
