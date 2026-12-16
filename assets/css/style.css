@@ -760,16 +760,20 @@ footer .newsletter button:hover::after,
    a gradient that darkens only the last stretch of the picture, and the
    qualification and profile link rise into view on hover. Everything is shown
    at once on a touch screen, where there is no hover to reveal it. */
+/* Three to a row, fixed rather than auto-fitted. Left to fill the width, six
+   leaders landed as five and a lone card on a second row; three columns give
+   3 + 3, and the two managing partners sit in the first two cells of the same
+   three-column rhythm, so every card is the same size and the columns line up
+   down the page. The grid is capped so the cards stay portrait-sized instead
+   of stretching across the full width. */
 .people-grid{
   display:grid;
-  grid-template-columns:repeat(auto-fill,minmax(216px,1fr));
-  gap:18px;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:20px;
+  max-width:980px;
   margin-top:22px;
 }
-.people-grid--head{
-  grid-template-columns:repeat(auto-fit,minmax(230px,286px));
-  justify-content:start;
-}
+.people-grid--head{grid-template-columns:repeat(3,minmax(0,1fr))}
 
 .person{
   position:relative;
@@ -862,6 +866,9 @@ footer .newsletter button:hover::after,
 /* No hover on a touch screen, so nothing may be hidden behind one. */
 @media (hover:none){
   .person__li{opacity:1;transform:none}
+}
+@media (max-width:900px) and (min-width:561px){
+  .people-grid,.people-grid--head{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:560px){
   .people-grid,.people-grid--head{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
