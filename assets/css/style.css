@@ -875,3 +875,11 @@ footer .newsletter button:hover::after,
   .person:hover .person__face img{transform:none}
   .person__li{opacity:1;transform:none}
 }
+
+/* A page with no sidebar: the reading column is capped at 790px, which left
+   the team grid in a narrow strip once the side card went. Scoped, because
+   .prose is shared with pages that still have a sidebar. */
+/* Two class names, because redesign.css and dynamic.css both load after
+   this file and set .prose{max-width:790px}; a single class ties on
+   specificity and loses on order. */
+.prose.prose--wide{max-width:none}
