@@ -789,13 +789,21 @@ footer .newsletter button:hover::after,
 }
 .person:hover .person__face{transform:translateY(-3px);box-shadow:0 14px 28px rgba(16,42,28,.17)}
 .person figcaption{display:block;padding:11px 2px 0}
+/* The qualification sat in brand amber on white - about 2:1 against the
+   background, so it read as a faint smudge rather than a credential. It is a
+   chip now: deep green on a pale green ground, which carries the brand and
+   is legible at this size. */
 .person__pre{
-  display:block;
-  font-size:11px;
+  display:inline-block;
+  margin-bottom:5px;
+  padding:3px 9px;
+  border-radius:999px;
+  background:#e8f1eb;
+  font-size:10.5px;
   font-weight:700;
-  letter-spacing:.1em;
+  letter-spacing:.11em;
   text-transform:uppercase;
-  color:var(--orange,#f6a12a);
+  color:var(--deep,#00562a);
 }
 .person__name{
   display:block;
