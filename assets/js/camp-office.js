@@ -60,128 +60,78 @@
       return 'https://www.google.com/maps/search/?api=1&query=' +
         encodeURIComponent(office.address + ', ' + office.city);
     }
-    function markerIcon(office, index) {
+    function markerHtml(office, index) {
       var number = String(index + 1).padStart(2, '0');
-      var label = escapeHtml(office.city + ' · ' + office.state);
+      var label = escapeHtml(office.city + ' \u00b7 ' + office.state);
       var aria = 'View ' + escapeHtml(office.city) + ', ' + escapeHtml(office.state) +
         (office.kind === 'Head Office' ? ' head office' : ' branch office');
-      return L.divIcon({
-        className: 'camp-leaflet-pin',
-        html: '<button class="camp-office-pin' + (office.city === activeCity ? ' is-active' : '') +
-          '" type="button" data-city="' + escapeHtml(office.city) + '" aria-label="' + aria +
-          '" aria-pressed="' + (office.city === activeCity) + '" title="' + label +
-          '" data-label="' + label + '"><span>' + number + '</span></button>',
-        iconSize: [30, 30],
-        iconAnchor: [15, 15]
-      });
+      return '<button class="camp-office-pin' + (office.city === activeCity ? ' is-active' : '') +
+        '" type="button" data-city="' + escapeHtml(office.city) + '" aria-label="' + aria +
+        '" aria-pressed="' + (office.city === activeCity) + '" title="' + label +
+        '" data-label="' + label + '"><span>' + number + '</span></button>';
     }
-    /* Where the outline sits: its corners are the extent of India as drawn -
-     * Kanyakumari to the northernmost claimed Jammu & Kashmir, the Gujarat
-     * coast to easternmost Arunachal Pradesh. */
+    /* Where the map opens: the whole country in view, Kashmir to Kanyakumari. */
     var INDIA = {
-      src: 'assets/img/india-map.png?v=1',
-      bounds: [[8.07, 68.14], [37.08, 97.42]]
+      centre: [23.2, 80.0],
+      zoom: 3.9
     };
 
     function initMap() {
-      if (!window.L) {
-        if (mapFallback) {
-          mapFallback.hidden = false;
-          mapFallback.innerHTML = 'The map could not load right now. <a href="https://www.google.com/maps/search/?api=1&query=India">Open the map in Google Maps ↗</a>';
-        }
-        return;
-      }
-      /* The map is drawn from the firm's own outline of India rather than
-       * from street tiles. OpenStreetMap renders Jammu & Kashmir along the
-       * Line of Control, which leaves Pakistan-occupied Kashmir and Aksai
-       * Chin outside India - a depiction that may not be published here.
-       * This outline carries the full extent of the country.
+      /* The library is checked by the watcher that calls this, not here: the
+         old guard tested for Leaflet's window.L, which no longer exists, so
+         it showed the "map could not load" notice every time. */
+      if (mapFallback) mapFallback.hidden = true;
+      /* Mappls (MapmyIndia), not OpenStreetMap. OSM draws Jammu & Kashmir
+       * along the Line of Control, which leaves Pakistan-occupied Kashmir and
+       * Aksai Chin outside India - a depiction an Indian firm may not publish.
+       * Mappls is an Indian provider and renders the official boundary, with
+       * J&K and Ladakh whole, as a matter of course rather than as a setting.
        *
-       * EPSG4326 is the plain latitude/longitude projection the outline was
-       * drawn in, so every office still goes on by its own coordinates and
-       * lands where it belongs. In Leaflet's usual Mercator the same image
-       * would stretch and the pins would drift north. */
-      map = L.map(mapCanvas, {
-        crs: L.CRS.EPSG4326,
+       * The key is public by design: it travels in the page to every visitor,
+       * and what protects it is the domain whitelist in the Mappls console,
+       * not secrecy. */
+      /* The SDK takes the id of the container, not the element. */
+      map = new mappls.Map(mapCanvas.id, {
+        center: INDIA.centre,
+        zoom: INDIA.zoom,
+        minZoom: 3.4,
+        maxZoom: 16,
         zoomControl: true,
-        scrollWheelZoom: false,
-        /* Free zoom rather than half steps: fitting the country to a narrow
-         * phone needs a fractional zoom, and snapping rounded it up until the
-         * north-east was cut off the side. */
-        zoomSnap: 0,
-        minZoom: 3,
-        maxZoom: 9,
-        attributionControl: false
+        location: false,
+        fullscreenControl: false,
+        scrollWheel: false
       });
-      L.imageOverlay(INDIA.src, INDIA.bounds, {
-        alt: 'Map of India',
-        className: 'camp-map-india'
-      }).addTo(map);
-      map.setMaxBounds([[INDIA.bounds[0][0] - 6, INDIA.bounds[0][1] - 6],
-                        [INDIA.bounds[1][0] + 6, INDIA.bounds[1][1] + 6]]);
-      map.fitBounds(INDIA.bounds, { padding: [26, 26] });
       offices.forEach(function (office, index) {
-        var marker = L.marker([office.lat, office.lon], {
-          icon: markerIcon(office, index),
-          title: office.city + ' · ' + office.state,
-          keyboard: true,
-          riseOnHover: true
-        }).addTo(map);
-        marker.on('click', function () { showOffice(office.city, true); });
+        var marker = new mappls.Marker({
+          map: map,
+          position: { lat: office.lat, lng: office.lon },
+          html: markerHtml(office, index),
+          popupHtml: null
+        });
+        if (marker.addListener) {
+          marker.addListener('click', function () { showOffice(office.city, true); });
+        }
         markers[office.city] = marker;
       });
-      /* Leaflet measures the container as the page is still settling, so the
-       * zoom it first works out can be wrong - on a phone it came out one
-       * notch too wide and cut the north-east off the side. Re-measure, then
-       * fit again, and keep doing so when the window changes until the
-       * reader takes the map over. */
-      var owned = false;
-      var fitting = false;
-      /* fitBounds fires zoomstart itself, so without this guard the first
-       * re-fit marked the map as taken over and every later one was skipped -
-       * leaving Leaflet's first, stale measurement of the container in place. */
-      map.on('zoomstart dragstart', function () { if (!fitting) owned = true; });
-      function fitIndia() {
-        if (owned) return;
-        fitting = true;
-        map.invalidateSize(false);
-        map.fitBounds(INDIA.bounds, { padding: [26, 26] });
-        window.setTimeout(function () { fitting = false; }, 0);
-      }
-      /* The stage settles to its final size after Leaflet has already
-       * measured it - on a phone it was still reading 361px for a box that
-       * ends up 319px, which fitted the country 14px too wide and cut the
-       * north-east off the side. Timers only guessed at when that settles;
-       * watching the box itself is exact, and also covers a phone turning
-       * sideways. */
-      var fitTimer = 0;
-      function scheduleFit() {
-        window.clearTimeout(fitTimer);
-        fitTimer = window.setTimeout(fitIndia, 60);
-      }
-      if ('ResizeObserver' in window) {
-        new ResizeObserver(scheduleFit).observe(mapCanvas);
-      }
-      /* Timed re-fits as well as the observer, not instead of it: an embedded
-       * or backgrounded page may not deliver observer callbacks at all, and
-       * then the country would keep whatever size Leaflet first guessed. */
-      window.setTimeout(fitIndia, 120);
-      window.setTimeout(fitIndia, 700);
-      window.addEventListener('load', scheduleFit);
-      window.addEventListener('resize', scheduleFit);
-      window.addEventListener('orientationchange', scheduleFit);
+      /* The pins carry their own markup, so a click anywhere on one reaches
+       * the document even where the SDK does not forward it. */
+      mapCanvas.addEventListener('click', function (event) {
+        var pin = event.target.closest && event.target.closest('.camp-office-pin');
+        if (pin) showOffice(pin.getAttribute('data-city'), true);
+      });
     }
     function renderMarkers(matched) {
-      if (!map) return;
-      offices.forEach(function (office, index) {
-        var marker = markers[office.city];
-        if (!marker) return;
-        marker.setIcon(markerIcon(office, index));
-        if (!matched || matched.indexOf(office) !== -1) {
-          if (!map.hasLayer(marker)) marker.addTo(map);
-        } else if (map.hasLayer(marker)) {
-          map.removeLayer(marker);
-        }
+      /* The pin markup is ours, so its state is set on the element rather
+       * than by asking the map to redraw a marker. */
+      offices.forEach(function (office) {
+        var pin = mapCanvas.querySelector('.camp-office-pin[data-city="' +
+          office.city.replace(/"/g, '') + '"]');
+        if (!pin) return;
+        var on = office.city === activeCity;
+        pin.classList.toggle('is-active', on);
+        pin.setAttribute('aria-pressed', String(on));
+        var shown = !matched || matched.indexOf(office) !== -1;
+        pin.parentNode.style.display = shown ? '' : 'none';
       });
     }
     function renderList(query) {
@@ -214,7 +164,7 @@
         '</a><a href="' + mapHref(office) + '" target="_blank" rel="noopener noreferrer">Directions ↗</a></div>';
       renderList(search.value);
       if (map && focusMap) {
-        map.flyTo([office.lat, office.lon], Math.max(map.getZoom(), 7), { duration: 0.65 });
+        map.setView([office.lat, office.lon], 8);
       }
     }
 
@@ -223,7 +173,22 @@
       if (button) showOffice(button.getAttribute('data-city'), true);
     });
     search.addEventListener('input', function () { renderList(search.value); });
-    initMap();
+    /* The SDK arrives on its own schedule. Its documented callback never
+     * fires - its bootstrap throws before reaching it - and mappls.Map is
+     * still undefined at window load, so neither hook is dependable. Watch
+     * for the constructor instead and build the map the moment it exists. */
+    (function waitForSdk(tries) {
+      if (window.mappls && window.mappls.Map) { initMap(); return; }
+      if (tries > 100) {                       /* ~15s, then say so plainly */
+        if (mapFallback) {
+          mapFallback.hidden = false;
+          mapFallback.innerHTML = 'The map could not load right now. ' +
+            '<a href="https://www.google.com/maps/search/?api=1&query=India">Open in Google Maps \u2197</a>';
+        }
+        return;
+      }
+      window.setTimeout(function () { waitForSdk(tries + 1); }, 150);
+    }(0));
     renderList('');
     showOffice(activeCity, false);
   }
