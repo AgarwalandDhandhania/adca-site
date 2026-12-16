@@ -59,7 +59,7 @@ window.ADCA = {
   stats: [
     { n: 66,   suffix: '', label: 'Years of Experience' },
     { n: 500,  suffix: '+', label: 'Staff' },
-    { n: 8,    suffix: '', label: 'Office Locations' }
+    { n: 112,  suffix: '', label: 'Office Locations' }
   ],
 
   /* ---- journey --------------------------------------------------------
