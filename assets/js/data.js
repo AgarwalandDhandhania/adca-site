@@ -74,7 +74,7 @@ window.ADCA = {
     { name: 'Sanchika Agarwal',   pre: 'CA',          role: 'Partner',                 photo: 'sanchika-agarwal',   tier: 'leader', linkedin: null },
     { name: 'Parameshwaran Iyer', pre: 'CA',          role: 'Partner',                 photo: 'parameshwaran-iyer', tier: 'leader', linkedin: null },
     { name: 'Chirag Majmudar',    pre: 'CPA (Aust.)', role: 'Associate',               photo: 'chirag-majmudar',    tier: 'leader', linkedin: null },
-    { name: 'Nidhi Darak',        pre: 'CA',          role: 'Assistant Associate',     photo: null,                 tier: 'leader', linkedin: null }
+    { name: 'Nidhi Darak',        pre: 'CA',          role: 'Assistant Associate',     photo: 'nidhi-darak',        tier: 'leader', linkedin: null }
   ],
 
   /* ---- journey --------------------------------------------------------
