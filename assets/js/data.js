@@ -95,9 +95,9 @@ window.ADCA = {
   about: {
     heading: ['ABOUT', 'AGARWAL & DHANDHANIA'],
     paras: [
-      'Founded in 1960, Agarwal & Dhandhania began with high-quality audit and income-tax advisory services for organisations in Western India.',
-      'Over time, the firm expanded into management consultancy, corporate advisory, attestation, accounting and taxation advice for organisations in both the private and public sectors.',
-      'Our broad-based approach brings together information and risk management, tax planning, strategic financial advice and business-operations design, with professional, innovative and personalised service.'
+      'At ADCA, we believe that trust is earned through consistency, relationships are strengthened through understanding, and professional excellence is demonstrated through the value we create.',
+      'We remain committed to upholding the highest standards of integrity, independence, accountability and professional conduct while embracing innovation, technology and evolving business practices.',
+      'From compliance to confidence. From experience to excellence.'
     ]
   },
 
