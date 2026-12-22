@@ -95,9 +95,9 @@ window.ADCA = {
   about: {
     heading: ['ABOUT', 'AGARWAL & DHANDHANIA'],
     paras: [
-      'At ADCA, we believe that trust is earned through consistency, relationships are strengthened through understanding, and professional excellence is demonstrated through the value we create.',
-      'We remain committed to upholding the highest standards of integrity, independence, accountability and professional conduct while embracing innovation, technology and evolving business practices.',
-      'From compliance to confidence. From experience to excellence.'
+      'Established in 1960, Agarwal & Dhandhania (ADCA) is a multi-disciplinary Chartered Accountancy firm built on a foundation of professional excellence, integrity and enduring client relationships.',
+      'What began as a practice focused on audit and taxation has evolved into a comprehensive professional services organisation, offering expertise across Assurance, Internal Audit, Risk Advisory, Management Consultancy, Corporate Advisory, Taxation, Valuation and Regulatory Compliance.',
+      'With over six decades of professional experience, we have continually evolved alongside the changing business environment, regulatory landscape and emerging needs of our clients.'
     ]
   },
 

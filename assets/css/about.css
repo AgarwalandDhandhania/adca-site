@@ -1104,3 +1104,165 @@
    two-column grid and would otherwise sit in a half-width column on its own. */
 .about-journey--solo{display:block}
 .about-journey--solo .about-principles{max-width:none}
+
+/* ===================== INDUSTRY EXPERIENCE ========================== */
+.about-exp__lead{max-width:470px;margin:0;font-size:15.5px;line-height:1.75;color:#5c6761}
+.about-exp__kicker{
+  margin:28px 0 14px;
+  font-family:var(--font-head,inherit);
+  font-size:11.5px;
+  font-weight:700;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:#8a948e;
+}
+.exp-list{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(290px,1fr));
+  gap:0 34px;
+  margin:0;
+  padding:0;
+  list-style:none;
+}
+.exp-list li{
+  position:relative;
+  padding:13px 0 13px 26px;
+  border-bottom:1px solid #e8eee9;
+  font-size:15px;
+  line-height:1.55;
+  color:#2b3832;
+}
+/* A small square rather than a bullet, so the list reads as a schedule
+   rather than as prose. */
+.exp-list li::before{
+  content:"";
+  position:absolute;
+  left:2px;
+  top:21px;
+  width:7px;
+  height:7px;
+  border-radius:2px;
+  background:var(--orange,#f6a12a);
+}
+.exp-note{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px 20px;
+  align-items:baseline;
+  margin-top:30px;
+  padding:20px 22px;
+  border-left:3px solid var(--green,#19653e);
+  border-radius:0 12px 12px 0;
+  background:#f3f7f4;
+}
+.exp-note__tag{
+  font-family:var(--font-head,inherit);
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--deep,#00562a);
+  white-space:nowrap;
+}
+.exp-note p{flex:1 1 420px;margin:0;font-size:14.5px;line-height:1.7;color:#4e5a53}
+
+/* ===================== WHY ADCA ===================================== */
+.why-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(286px,1fr));
+  gap:16px;
+  margin-top:26px;
+}
+.why-card{
+  position:relative;
+  padding:22px 20px 20px;
+  border:1px solid #e6ece7;
+  border-radius:14px;
+  background:#fff;
+  transition:transform .28s cubic-bezier(.22,.61,.36,1),box-shadow .28s,border-color .28s;
+}
+.why-card:hover{
+  transform:translateY(-4px);
+  border-color:#d8e5dc;
+  box-shadow:0 16px 32px rgba(16,42,28,.10);
+}
+.why-card span{
+  display:block;
+  margin-bottom:10px;
+  font-family:var(--font-head,inherit);
+  font-size:13px;
+  font-weight:700;
+  letter-spacing:.1em;
+  color:var(--orange,#f6a12a);
+}
+.why-card h3{
+  margin:0 0 7px;
+  font-family:var(--font-head,inherit);
+  font-size:17px;
+  font-weight:700;
+  line-height:1.3;
+  color:#17241d;
+}
+.why-card p{margin:0;font-size:14.5px;line-height:1.7;color:#5b665f}
+
+/* ===================== PHILOSOPHY =================================== */
+.about-philosophy{
+  padding:clamp(54px,8vw,86px) 0;
+  background:linear-gradient(140deg,#0d3321 0%,#00562a 58%,#0a4a27 100%);
+  color:#fff;
+}
+.about-eyebrow--light{color:var(--orange,#f6a12a)}
+.phil-body{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(330px,1fr));
+  gap:18px 46px;
+  margin-top:18px;
+}
+.phil-body p{margin:0;font-size:16px;line-height:1.85;color:rgba(255,255,255,.88)}
+.phil-close{
+  margin:40px 0 0;
+  padding-top:28px;
+  border-top:1px solid rgba(255,255,255,.18);
+  font-family:var(--font-head,inherit);
+  font-size:clamp(21px,3vw,30px);
+  font-weight:700;
+  line-height:1.3;
+  color:#fff;
+}
+.phil-close em{font-style:normal;color:var(--orange,#f6a12a)}
+
+@media (max-width:560px){
+  .exp-list li{font-size:14px;padding-left:22px}
+  .why-card{padding:18px 16px 17px}
+}
+@media (prefers-reduced-motion:reduce){
+  .why-card{transition:none}
+  .why-card:hover{transform:none}
+}
+
+/* The senior's opening line sits above the first paragraph. */
+.about-kicker{
+  margin:18px 0 14px;
+  font-family:var(--font-head,inherit);
+  font-size:18px;
+  font-weight:700;
+  line-height:1.35;
+  color:var(--deep,#00562a);
+}
+
+/* The opening paragraphs that do not belong in the hero. Three paragraphs
+   beside a fixed-height panel left the hero 661px tall against a 350px
+   visual; the first stays as the lead and these two sit below, in two
+   columns, where they read as the firm's story rather than as overflow. */
+.about-story2{padding:0 0 clamp(26px,4vw,44px)}
+.about-story2__grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(330px,1fr));
+  gap:16px 48px;
+}
+.about-story2__grid p{
+  margin:0;
+  font-size:15.5px;
+  line-height:1.8;
+  color:#5a655e;
+}
