@@ -1266,3 +1266,17 @@
   line-height:1.8;
   color:#5a655e;
 }
+
+/* ---- separating the two new sections --------------------------------
+   Industry experience and Why ADCA both inherited the same grey and sit
+   next to each other, so 1,424px of page read as one block with an
+   unexplained 143px hole in the middle of it. Why ADCA goes white, which
+   restores the page's alternating rhythm and makes the gap read as the
+   space between two sections rather than as a mistake. */
+.about-why{background:#fff}
+
+/* Eight sectors in three columns left the last row with two items and a
+   hole beside them. Two columns divide the eight evenly. */
+@media (min-width:860px){
+  .exp-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}
+}
