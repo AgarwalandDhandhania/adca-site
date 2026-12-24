@@ -57,7 +57,7 @@ window.ADCA = {
 
   /* ---- counters (home) ----------------------------------------------- */
   stats: [
-    { n: 66,   suffix: '', label: 'Years of Experience' },
+    { n: 65,   suffix: '+', label: 'Years of Experience' },
     { n: 500,  suffix: '+', label: 'Staff' },
     { n: 112,  suffix: '+', label: 'Camp Offices' }
   ],
@@ -95,9 +95,9 @@ window.ADCA = {
   about: {
     heading: ['ABOUT', 'AGARWAL & DHANDHANIA'],
     paras: [
-      'Founded in 1960, Agarwal & Dhandhania began with high-quality audit and income-tax advisory services for organisations in Western India.',
-      'Over time, the firm expanded into management consultancy, corporate advisory, attestation, accounting and taxation advice for organisations in both the private and public sectors.',
-      'Our broad-based approach brings together information and risk management, tax planning, strategic financial advice and business-operations design, with professional, innovative and personalised service.'
+      'Established in 1960, Agarwal & Dhandhania (ADCA) is a multi-disciplinary Chartered Accountancy firm built on a foundation of professional excellence, integrity and enduring client relationships.',
+      'Today, ADCA serves a diverse clientele spanning the Banking & Financial Services, Corporate, Manufacturing, Retail, Government and Public Sector, Infrastructure and Internationally Aided Projects.',
+      'From compliance to confidence. From experience to excellence.'
     ]
   },
 
