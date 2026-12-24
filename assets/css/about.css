@@ -83,8 +83,14 @@
 .about-principle h3{margin:0 0 5px;color:var(--about-ink);font:600 17px 'Saira',sans-serif}
 .about-principle p{margin:0;color:var(--about-muted);font-size:13px;line-height:1.65}
 .about-team{padding:69px 0 74px;background:#f5f7f4}
-.about-team__head{display:flex;align-items:end;justify-content:space-between;gap:28px;margin-bottom:25px}
-.about-team__head p:not(.about-eyebrow){max-width:47ch;margin:0;color:var(--about-muted);font-size:14px;line-height:1.7}
+/* The lead used to sit far right of the heading, baseline-aligned, which left
+   a wide empty channel between them and read as two unrelated things rather
+   than a heading and its introduction. It now follows the heading. */
+.about-team__head{margin-bottom:25px}
+.about-team__head p:not(.about-eyebrow){
+  max-width:560px;margin:15px 0 0;
+  color:var(--about-muted);font-size:15px;line-height:1.75;
+}
 .about-team .chip-grid{gap:10px}
 .about-team .chip{
   padding:9px 14px;border:1px solid #dfe7df;border-left:2px solid var(--about-green);
@@ -1383,3 +1389,9 @@
   .exp-list li{transition:none}
   .exp-list li:hover{transform:none}
 }
+
+/* One measure for the legacy block. The lead was capped at 64ch while the
+   paragraphs under it ran the full 880px shell, so the left edge held but the
+   right edge stepped out - and 880px is too long a line to read comfortably
+   anyway. */
+.legacy-text{max-width:560px}
