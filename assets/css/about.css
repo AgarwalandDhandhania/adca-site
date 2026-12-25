@@ -72,7 +72,7 @@
 .about-visual__bottom{padding-top:15px;border-top:1px solid rgba(255,255,255,.2);letter-spacing:.06em}
 .about-story{padding:68px 0}
 .about-story__grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,.78fr);gap:clamp(38px,6vw,82px);align-items:start}
-.about-story h2,.about-team h2{
+.about-story h2,.about-story2 h2,.about-team h2{
   margin:0 0 17px;color:var(--about-ink);
   font:700 clamp(30px,3.5vw,43px)/1.1 'Saira',sans-serif;letter-spacing:-.025em;
 }
@@ -1260,7 +1260,7 @@
    beside a fixed-height panel left the hero 661px tall against a 350px
    visual; the first stays as the lead and these two sit below, in two
    columns, where they read as the firm's story rather than as overflow. */
-.about-story2{padding:0 0 clamp(26px,4vw,44px)}
+.about-story2{padding:clamp(40px,5vw,58px) 0 clamp(34px,4.5vw,52px)}
 .about-story2__grid{
   display:grid;
   grid-template-columns:repeat(auto-fit,minmax(330px,1fr));
