@@ -1317,24 +1317,13 @@
   color:#7b857f;
 }
 /* Three paragraphs across, for the block under the hero. */
-.about-story2__grid--three{grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:0 44px}
-
-/* Three paragraphs of unequal length, set side by side, have nothing holding
-   them: the eye sees loose text with ragged bottoms and no reason for the
-   break. A rule over each column anchors them at the top, where they do line
-   up, and carries the amber tick this page uses to open a section. */
-.about-story2__grid--three > p{
-  position:relative;
-  padding:21px 0 0;
-  border-top:1px solid var(--about-line);
-}
-.about-story2__grid--three > p::before{
-  content:'';position:absolute;top:-1px;left:0;
-  width:30px;height:2px;background:#d88416;
-}
-@media (max-width:859px){
-  .about-story2__grid--three{gap:26px 0}
-}
+/* Three paragraphs of very unequal length will not sit well side by side:
+   whatever anchors the tops, the bottoms stay ragged and the shortest column
+   leaves a hole. Set as one column at the same 560px measure the legacy block
+   uses, they read as the firm's story rather than as three stranded notes. */
+.about-story2__grid--three{display:block}
+.about-story2__grid--three > p{max-width:560px}
+.about-story2__grid--three > p + p{margin-top:15px}
 
 /* Industry experience and Why ADCA inherit the same grey and sit next to one
    another; without this they read as a single block with an unexplained gap
