@@ -88,7 +88,7 @@
    than a heading and its introduction. It now follows the heading. */
 .about-team__head{margin-bottom:25px}
 .about-team__head p:not(.about-eyebrow){
-  max-width:560px;margin:15px 0 0;
+  max-width:816px;margin:15px 0 0;
   color:var(--about-muted);font-size:15px;line-height:1.75;
 }
 .about-team .chip-grid{gap:10px}
@@ -1322,7 +1322,7 @@
    leaves a hole. Set as one column at the same 560px measure the legacy block
    uses, they read as the firm's story rather than as three stranded notes. */
 .about-story2__grid--three{display:block}
-.about-story2__grid--three > p{max-width:560px}
+.about-story2__grid--three > p{max-width:816px}
 .about-story2__grid--three > p + p{margin-top:15px}
 
 /* Industry experience and Why ADCA inherit the same grey and sit next to one
@@ -1384,3 +1384,30 @@
    right edge stepped out - and 880px is too long a line to read comfortably
    anyway. */
 .legacy-text{max-width:560px}
+
+/* Inside this row the measure can run wider than the 560px used elsewhere:
+   the figures column closes the right-hand side, so a longer line no longer
+   leaves a void beside it. */
+.about-legacy__body .legacy-text{max-width:none}
+
+/* The legacy text was capped at 560px inside a 928px shell, so a third of the
+   row sat empty. The figures used to run along the bottom; moved to that
+   empty column they balance the block and the measure stays readable. */
+.about-legacy__body{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 300px;
+  gap:64px;
+  align-items:start;
+}
+.about-legacy__body .legacy-figures{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:12px;
+  margin:0;
+}
+@media (max-width:900px){
+  /* 1fr takes its automatic minimum from the figure grid's min-content, which
+     is 444px - wider than a phone. minmax(0,1fr) lets the track shrink. */
+  .about-legacy__body{grid-template-columns:minmax(0,1fr);gap:26px}
+  .about-legacy__body .legacy-figures{grid-template-columns:minmax(0,1fr)}
+}
