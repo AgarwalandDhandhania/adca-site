@@ -88,7 +88,7 @@
    than a heading and its introduction. It now follows the heading. */
 .about-team__head{margin-bottom:25px}
 .about-team__head p:not(.about-eyebrow){
-  max-width:816px;margin:15px 0 0;
+  max-width:none;margin:15px 0 0;
   color:var(--about-muted);font-size:15px;line-height:1.75;
 }
 .about-team .chip-grid{gap:10px}
@@ -1322,7 +1322,7 @@
    leaves a hole. Set as one column at the same 560px measure the legacy block
    uses, they read as the firm's story rather than as three stranded notes. */
 .about-story2__grid--three{display:block}
-.about-story2__grid--three > p{max-width:816px}
+.about-story2__grid--three > p{max-width:none}
 .about-story2__grid--three > p + p{margin-top:15px}
 
 /* Industry experience and Why ADCA inherit the same grey and sit next to one
@@ -1395,15 +1395,16 @@
    empty column they balance the block and the measure stays readable. */
 .about-legacy__body{
   display:grid;
-  grid-template-columns:minmax(0,1fr) 300px;
-  gap:64px;
+  grid-template-columns:minmax(0,1fr);
+  gap:30px;
   align-items:start;
 }
 .about-legacy__body .legacy-figures{
   display:grid;
-  grid-template-columns:1fr;
-  gap:12px;
-  margin:0;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:16px;
+  max-width:none;          /* the base rule caps it at 640 */
+  margin:4px 0 0;
 }
 @media (max-width:900px){
   /* 1fr takes its automatic minimum from the figure grid's min-content, which
